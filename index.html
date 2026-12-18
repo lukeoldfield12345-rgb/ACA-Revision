@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("aca-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{
@@ -97,6 +98,9 @@ main{padding-bottom:20px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row.sp{justify-content:space-between}
 select,.in{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%;transition:border-color .2s,box-shadow .2s}
+select{-webkit-appearance:none;appearance:none;font-family:Inter,system-ui,sans-serif;font-size:.93rem;font-weight:500;padding:9px 38px 9px 14px;border-radius:999px;cursor:pointer;box-shadow:var(--sh1);background-color:var(--card);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7a99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;text-overflow:ellipsis}
+select:hover{border-color:var(--acc)}
+select option{font-family:Inter,system-ui,sans-serif;font-weight:500;padding:8px}
 select:focus,.in:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
 .in{width:100%;margin-top:6px}
 .lbl{display:block;font-size:.88rem;font-weight:550;color:var(--mut);margin-bottom:14px}
@@ -232,6 +236,86 @@ body.indive .dhero,body.indive .card{background:color-mix(in srgb,var(--card) 84
 body.indive .hero,body.indive .eyebrow{color:#fff;text-shadow:0 2px 10px rgba(0,30,80,.6)}
 .dleg{display:flex;flex-wrap:wrap;gap:6px;font-size:.85rem;margin:8px 0 12px}
 .dl{padding:4px 8px;border-radius:8px;background:var(--acc2)}
+
+.dpre{font-size:4rem;font-weight:800;text-align:center;color:var(--acc);animation:pulse 1s ease-in-out infinite}
+.dmsg{min-height:1.4em;margin-top:10px;color:var(--mut);font-size:.95rem}
+@keyframes dshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.dshake{animation:dshake .35s;border-color:var(--bad)!important}
+.timer.warn{background:var(--warnbg);color:var(--warn)}.timer.danger{background:var(--badbg);color:var(--bad);animation:pulse .6s ease-in-out infinite}
+.bar-fill.warn{background:#e3a63e!important}.bar-fill.danger{background:#e05252!important}
+.dtierchip{display:inline-block;padding:4px 14px;border-radius:99px;color:#0b1b3a;font-weight:700;font-size:.9rem;margin-bottom:6px}
+.dscore.gold{background:linear-gradient(135deg,#f5c518,#fff2a8);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:3.6rem}
+.dd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.dleg.big{flex-direction:column;gap:4px}.dleg.big .dl{display:flex;align-items:center;gap:8px;background:transparent;padding:3px 0}.dleg.big .dl i{width:12px;height:12px;border-radius:50%;display:inline-block}.dleg.big b{min-width:2.4em}
+.gflash{position:fixed;inset:0;z-index:50;pointer-events:none;background:radial-gradient(circle at 50% 80%,rgba(255,226,122,.85),rgba(255,226,122,0) 65%);animation:gfl 1.6s ease-out forwards}
+@keyframes gfl{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.dhud{margin-bottom:6px}
+
+#dsink{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.dmark{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.28);font-size:.78rem;color:rgba(232,244,255,.75);text-shadow:0 1px 3px rgba(0,20,60,.8);transition:color .3s,border-color .3s}
+.dmark span{position:absolute;left:10px;top:3px;display:flex;align-items:center;gap:6px}.dmark i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dmark.hit{color:#fff;border-top-color:rgba(255,255,255,.8);font-weight:700}
+.dbox{position:absolute;left:50%;top:40px;transform:translate(-50%,-50%);min-width:150px;max-width:78vw;padding:12px 18px;border-radius:14px;background:#f7fbff;color:#0b1b3a;font-weight:750;text-align:center;border:4px solid #fff;box-shadow:0 10px 24px rgba(0,20,60,.55)}
+.dbox.land{animation:dland .5s var(--ease)}
+@keyframes dland{0%{transform:translate(-50%,-50%) scale(1.12)}100%{transform:translate(-50%,-50%) scale(1)}}
+.dread{position:absolute;left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 8px rgba(0,20,60,.8);opacity:0;transition:opacity .4s}
+.dread.on{opacity:1}.dread b{display:block;font-size:2.2rem}.dread span{font-size:1rem}
+.dbtns{position:absolute;left:0;right:0;bottom:18px;display:flex;gap:10px;justify-content:center;pointer-events:auto}
+
+/* ---- Account-rillion game theme ---- */
+body.indive .card,body.indive .dhero,body.indive .dg{background:rgba(7,22,52,.86);color:#e8f4ff;border:3px solid #5fd0f5;border-radius:6px;box-shadow:0 5px 0 #06142f,0 0 0 2px #0b2a5c inset;backdrop-filter:none}
+body.indive .card h2,body.indive .dpx{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.78rem;line-height:1.6;color:#ffe27a;text-shadow:2px 2px 0 #06142f;margin:0 0 12px;text-transform:uppercase}
+body.indive .muted,body.indive .dpr{color:#a9c6ea}
+body.indive .hero.dpix{font-family:"Press Start 2P",ui-monospace,monospace;font-size:clamp(1.3rem,6vw,2.3rem);line-height:1.3;color:#fff;text-shadow:3px 3px 0 #0b3a7a,6px 6px 0 #06142f}
+body.indive .dprompt{font-family:"Press Start 2P",ui-monospace,monospace;font-size:clamp(.85rem,3.6vw,1.15rem);line-height:1.7;color:#fff;text-shadow:2px 2px 0 #06142f}
+body.indive .btn{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.62rem;line-height:1.5;text-transform:uppercase;border-radius:4px;border:3px solid #06142f;background:#2b6fd6;color:#fff;box-shadow:0 4px 0 #06142f;padding:12px 14px;transition:transform .08s,box-shadow .08s}
+body.indive .btn:hover{background:#3d86f0;transform:none}
+body.indive .btn:active{transform:translateY(4px);box-shadow:0 0 0 #06142f}
+body.indive .btn.pri{background:#f5c518;color:#06142f}
+body.indive .btn.pri:hover{background:#ffd84a}
+body.indive .btn.ghost{background:transparent;box-shadow:none;border-color:transparent;color:#8fe0ff}
+body.indive .in{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.8rem;background:#031026;color:#fff;border:3px solid #5fd0f5;border-radius:4px;padding:14px}
+body.indive .in::placeholder{color:#5f86b8}
+body.indive .pill{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.6rem;background:#06142f;color:#8fe0ff;border:2px solid #5fd0f5;border-radius:4px;padding:6px 8px}
+body.indive .timer{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.8rem;border-radius:4px;background:#06142f;color:#8fe0ff;border:2px solid #5fd0f5}
+body.indive .prog{background:#06142f;border:2px solid #5fd0f5;border-radius:3px;height:12px}
+body.indive .prog .bar-fill{background:#4fd6ff;border-radius:0}
+body.indive .dl,body.indive .dans{background:transparent;color:#dcecff}
+body.indive .dl b{color:#fff}
+body.indive .dans:nth-child(even){background:rgba(95,208,245,.1)}
+body.indive .dans.me{outline:2px solid #ffe27a;background:rgba(255,226,122,.12)}
+body.indive .dall summary{color:#8fe0ff}
+body.indive .dscore{font-family:"Press Start 2P",ui-monospace,monospace;font-size:2.2rem}
+body.indive .drow{border-bottom-color:rgba(95,208,245,.25)}
+body.indive .dtierchip{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.62rem;border-radius:3px;border:2px solid #06142f}
+body.indive .dtier{font-family:"Press Start 2P",ui-monospace,monospace;font-size:1rem;color:#fff;margin:6px 0}
+body.indive .dpre{font-family:"Press Start 2P",ui-monospace,monospace;color:#ffe27a;text-shadow:4px 4px 0 #06142f}
+body.indive .eyebrow{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.6rem;color:#8fe0ff}
+body.indive .dmsg{color:#ffd0d8}
+.dbox{font-family:"Press Start 2P",ui-monospace,monospace!important;font-size:.7rem;line-height:1.6;border-radius:4px!important;background:#fff6c7!important;border:4px solid #06142f;outline:4px solid currentColor;box-shadow:0 6px 0 #06142f!important;letter-spacing:.02em;padding:14px 16px!important}
+.dread b{font-family:"Press Start 2P",ui-monospace,monospace;font-size:1.4rem}
+.dread span{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.6rem;line-height:1.8;display:block;margin-top:6px}
+.dmark{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.5rem}
+.dbtns .btn{font-family:"Press Start 2P",ui-monospace,monospace;font-size:.6rem}
+
+.sdd{position:relative;display:inline-block;max-width:100%;vertical-align:middle}
+.ddnative{position:absolute!important;opacity:0;pointer-events:none;width:1px;height:1px;left:0;top:0}
+.ddb{font:inherit;font-size:.93rem;font-weight:500;color:var(--ink);background-color:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 38px 9px 16px;cursor:pointer;box-shadow:var(--sh1);max-width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236b7a99' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;transition:border-color .2s,box-shadow .2s}
+.ddb:hover,.sdd.open .ddb{border-color:var(--acc)}
+.ddb:focus-visible{outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.ddl{display:none;position:absolute;left:0;top:calc(100% + 8px);min-width:100%;width:max-content;max-width:min(92vw,420px);max-height:min(320px,55vh);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 18px 44px rgba(20,40,90,.22);z-index:60;transform-origin:top left}
+.sdd.open .ddl{display:block;animation:ddin .16s var(--ease)}
+@keyframes ddin{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.ddi{padding:9px 14px;border-radius:12px;cursor:pointer;font-size:.93rem;font-weight:500;color:var(--ink)}
+.ddi:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.ddi.on{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-weight:600}
+/* Pixel font across the whole game page (main area) */
+body.indive main,body.indive main *{font-family:"Press Start 2P",ui-monospace,monospace}
+body.indive main p,body.indive main .muted,body.indive main .dpr,body.indive main .drow,body.indive main .dans,body.indive main .row span,body.indive main label,body.indive main i{font-size:.62rem;line-height:1.8}
+body.indive main .dans b,body.indive main .drow b{font-size:.68rem}
+body.indive main .dscore{font-size:2.2rem}
+body.indive main .hero.dpix{font-size:clamp(1.3rem,6vw,2.3rem)}
+body.indive #theme{display:none}
 
 </style>
 </head>
@@ -977,7 +1061,118 @@ const QS = [
   S(13, "t", "The Data (Use and Access) Act 2025 introduced a new lawful basis category for certain processing, known as:", ["Recognised legitimate interests", "Public tasks only", "Contractual necessity", "Vital interests only"], 0, "Recognised legitimate interests cover specified purposes, such as crime prevention and safeguarding, without the balancing test."),
   S(13, "t", "Who is the data processor?", ["The person who decides the purpose of processing", "A person who processes personal data on behalf of the controller", "The data subject's lawyer", "The ICO"], 1, "A processor acts on the controller's instructions."),
   S(13, "e", "A controller has a written contract with a cloud provider that processes customer data. What must the contract include?", ["Nothing about data", "Terms on the processor's instructions, confidentiality, security and sub-processors", "Only a price", "Only the processor's name"], 1, "Article 28 requires specific terms in a controller–processor contract.")
+,
+  // ===== Extra batch =====
+  S(1, "t", "Which court hears an appeal from the Court of Appeal in England and Wales?", ["The High Court", "The Supreme Court", "The Crown Court", "The County Court"], 1, "The Supreme Court is the final court of appeal for civil cases from England and Wales."),
+  S(1, "t", "Which body makes the law in the form of an Act of Parliament?", ["The courts", "Parliament, with Royal Assent", "Local councils", "The Cabinet alone"], 1, "An Act is passed by both Houses and receives Royal Assent."),
+  P(1, "e", "Garth is claiming £8,000 from a supplier. Are these statements true or false?", [
+    { q: "(a) The claim would normally be heard in the County Court.", o: ["True", "False"], c: 0 },
+    { q: "(b) The claim would normally go on the multi-track.", o: ["True", "False"], c: 1 }
+  ], "A claim of £8,000 is a small claim (up to £10,000) and is heard in the County Court on the small claims track. Multi-track is for claims over £25,000."),
+  S(1, "t", "Under the doctrine of precedent, which courts bind the Court of Appeal in civil cases?", ["The High Court", "The Supreme Court", "The County Court", "Magistrates' courts"], 1, "Lower courts follow higher courts. The Court of Appeal is bound by the Supreme Court and, generally, by its own earlier decisions."),
+  S(1, "t", "A statement made by a judge in a case that is not essential to the decision is called:", ["Ratio decidendi", "Obiter dictum", "Stare decisis", "Per incuriam"], 1, "Obiter dicta are persuasive but not binding."),
+  M(1, "e", "Which TWO of the following are features of arbitration?", ["It is private", "The result is always appealable on any ground", "The parties usually choose the arbitrator", "It is run by a jury", "It is a public hearing"], [0, 2], "Arbitration is private, consensual, and the parties choose the tribunal. Appeal rights are very limited."),
+  S(2, "t", "Which of the following is NOT consideration?", ["Past consideration", "Paying money", "Doing a service", "Promising to do something"], 0, "Past consideration is not valid consideration (Re McArdle)."),
+  P(2, "t", "Are these statements about consideration true or false?", [
+    { q: "(a) Consideration must be sufficient but need not be adequate.", o: ["True", "False"], c: 0 },
+    { q: "(b) A promise to pay a smaller sum can always discharge a debt.", o: ["True", "False"], c: 1 }
+  ], "Courts do not weigh the value but require something of value (Chappell v Nestle). Part payment does not discharge the whole debt (Pinnel's Case) apart from exceptions such as promissory estoppel."),
+  S(2, "t", "Which test decides whether a contract is formed by post? The acceptance is effective when:", ["It is received", "It is read", "It is posted", "It is acknowledged"], 2, "The postal rule: acceptance takes effect when posted, if postal acceptance is reasonable and not excluded."),
+  P(2, "t", "Are these statements about intention to create legal relations true or false?", [
+    { q: "(a) In commercial agreements, there is a presumption that the parties intend to be legally bound.", o: ["True", "False"], c: 0 },
+    { q: "(b) In domestic agreements between family members, the presumption is that the parties intend legal consequences.", o: ["True", "False"], c: 1 }
+  ], "Commercial: presumption of intention. Social and domestic: presumed not intended to be binding (Balfour v Balfour)."),
+  S(2, "e", "Which statement about a minor (under 18) making a contract is correct?", ["All contracts by minors are void", "Contracts for necessaries are binding, and other contracts are voidable by the minor", "Minors can never contract", "Minors are bound as adults for all commercial contracts"], 1, "Contracts for necessaries and beneficial contracts of service are generally binding. Others are voidable by the minor."),
+  S(2, "t", "A misrepresentation made fraudulently, which induced a contract, entitles the innocent party to:", ["Rescission only", "Damages only", "Rescission and damages for the deceit", "No remedy"], 2, "Fraudulent misrepresentation gives rescission and damages in the tort of deceit."),
+  S(3, "t", "Frustration of a contract, where it applies, results in:", ["The contract being voidable", "The contract ending automatically at the time of the frustrating event", "The contract continuing", "Damages for both sides"], 1, "A frustrated contract is discharged automatically, subject to the Law Reform (Frustrated Contracts) Act 1943."),
+  S(3, "t", "Which of the following would NOT normally frustrate a contract?", ["Destruction of the subject matter", "Supervening illegality", "The contract becoming more expensive to perform", "Death of a party in a contract for personal services"], 2, "Increased cost or hardship does not frustrate a contract (Davis Contractors v Fareham)."),
+  P(3, "e", "Sasha agreed to supply a machine to Bruno for £10,000 on 1 June. On 1 May Sasha says she will not deliver.", [
+    { q: "(a) Is this anticipatory breach?", o: ["Yes", "No"], c: 0 },
+    { q: "(b) Must Bruno accept the repudiation immediately?", o: ["Yes", "No, he may affirm and wait"], c: 1 }
+  ], "Repudiation before the due date is anticipatory breach. The innocent party may accept it and sue at once, or affirm and wait, with the risk of frustration or the duty to mitigate."),
+  S(3, "t", "A breach of condition entitles the innocent party to:", ["Damages only", "Terminate the contract and claim damages", "Specific performance only", "Nothing"], 1, "A condition is a fundamental term. Breach allows termination and damages."),
+  S(3, "t", "Quantum meruit is a claim for:", ["Specific performance", "A reasonable sum for work done", "Rescission", "An injunction"], 1, "A claim for a reasonable sum for services or goods supplied where no price was agreed or a contract is terminated."),
+  S(4, "t", "An agent who is appointed by deed with the power to bind the principal has:", ["Apparent authority only", "Actual (express) authority", "No authority", "Implied authority only"], 1, "Express authority is given by words or writing, including by deed."),
+  S(4, "t", "Authority arising from the agent's position, such as a managing director's usual powers, is:", ["Express authority", "Implied (usual) authority", "Ostensible by estoppel only", "Authority by necessity"], 1, "Implied actual authority covers what is usual and necessary for the agent's role."),
+  P(4, "t", "Are these statements true or false?", [
+    { q: "(a) An agent must act in the principal's best interests.", o: ["True", "False"], c: 0 },
+    { q: "(b) An agent may take a bribe if the principal suffers no loss.", o: ["True", "False"], c: 1 }
+  ], "Agents owe fiduciary duties. A bribe is a breach and the principal may recover it, dismiss the agent and rescind the contract."),
+  S(4, "t", "How can an agency relationship be created?", ["Only by deed", "By agreement, implication, ratification, estoppel or necessity", "Only in writing", "Only by a court order"], 1, "Agency can arise in several ways with no formalities required, apart from specific cases."),
+  S(4, "t", "An agent's authority is terminated automatically by:", ["The principal's bankruptcy or death", "A change of the principal's office address", "A slow period of trade", "A change in the agent's role title"], 0, "Death, bankruptcy or mental incapacity of the principal ends the agency (subject to statutory exceptions)."),
+  S(5, "t", "In negligence, which test is used to check the 'but for' causation?", ["Would the damage have occurred but for the breach?", "Was the defendant careless?", "Did the claimant consent?", "Was the loss foreseeable?"], 0, "But-for causation asks whether the damage would have happened without the defendant's breach."),
+  S(5, "t", "Which defence reduces damages in proportion to the claimant's own fault?", ["Consent", "Contributory negligence", "Illegality", "Necessity"], 1, "Contributory negligence reduces the damages by the claimant's share of the responsibility."),
+  P(5, "t", "Are these statements about negligent misstatement true or false?", [
+    { q: "(a) A duty may arise where the adviser knew the advice would be relied on for a particular purpose.", o: ["True", "False"], c: 0 },
+    { q: "(b) A disclaimer is always ineffective.", o: ["True", "False"], c: 1 }
+  ], "Hedley Byrne: a special relationship and reliance can create a duty. A disclaimer may be effective if reasonable and fair (UCTA)."),
+  S(5, "e", "A builder, Wendell, negligently leaves a ladder across a pavement. Edith, a passer-by, trips and breaks her arm. The risk of injury was clearly foreseeable. Which element of negligence does that most directly satisfy?", ["Duty and breach, since a reasonable person would have prevented the risk", "Causation only", "Remoteness only", "Vicarious liability"], 0, "A reasonably foreseeable risk of harm is relevant to duty and to breach (the standard of the reasonable person)."),
+  S(5, "t", "The 'thin skull' rule means:", ["The defendant takes the victim as found", "Damages are limited to the foreseeable type of loss", "The claimant must mitigate", "The defendant is never liable for extreme harm"], 0, "If the type of harm was foreseeable, the defendant is liable for the full extent, even if the victim was unusually vulnerable."),
+  P(6, "t", "Are these statements about a partnership true or false?", [
+    { q: "(a) A partnership agreement must be in writing.", o: ["True", "False"], c: 1 },
+    { q: "(b) A partner owes duties of good faith to the other partners.", o: ["True", "False"], c: 0 }
+  ], "A partnership can be oral or implied. Partners owe fiduciary duties of good faith."),
+  S(6, "t", "In the absence of agreement, how are partnership profits shared?", ["In proportion to capital", "Equally", "By seniority", "By age"], 1, "Section 24 Partnership Act 1890: equal shares of capital and profits."),
+  S(6, "t", "A sole trader's personal liability for business debts is:", ["Limited to the capital invested", "Unlimited", "Limited by a guarantee", "None"], 1, "A sole trader and the business are the same legal person, so liability is unlimited."),
+  S(6, "t", "Who must be named as having 'significant control' in an LLP?", ["Anyone with more than 25% of the capital, votes or profit share", "Only designated members", "Only partners over 18", "Nobody"], 0, "PSC rules apply to LLPs as well as companies."),
+  S(7, "t", "Which document sets out the internal rules of a company?", ["Memorandum of association", "Articles of association", "Prospectus", "Certificate of incorporation"], 1, "The articles are the company's constitution on internal management."),
+  S(7, "t", "What do the subscribers sign in the memorandum of association?", ["That they wish to form a company and agree to become members", "That they will be directors", "That they have paid in full", "That they approve the accounts"], 0, "The memorandum is a statement that the subscribers wish to form a company and agree to take at least one share each."),
+  P(7, "t", "Are these statements true or false?", [
+    { q: "(a) A private company limited by shares cannot offer its shares to the public.", o: ["True", "False"], c: 0 },
+    { q: "(b) A public company must have a minimum share capital of £50,000 before trading.", o: ["True", "False"], c: 0 }
+  ], "Private companies are prohibited from offering shares to the public. A public company needs a minimum allotted share capital of £50,000 (a trading certificate)."),
+  S(7, "t", "Which of the following is a feature of a company limited by shares?", ["Members' liability is limited to the amount unpaid on their shares", "Members have unlimited liability", "It cannot own property", "It has no legal personality"], 0, "Members of a company limited by shares are liable only up to the unpaid amount on their shares."),
+  S(7, "e", "A parent company has a duty to pay its subsidiary's debts when:", ["It owns 100% of the shares", "It has given a guarantee for the debts", "It shares a director", "It trades with the subsidiary"], 1, "A parent is not liable for a subsidiary's debts merely through ownership, but a guarantee will create liability."),
+  S(8, "t", "A director must declare an interest in a proposed transaction with the company to:", ["The Registrar only", "The other directors", "The auditor", "HMRC"], 1, "Under ss177 and 182 CA 2006, a director must declare the nature and extent of the interest to the other directors."),
+  S(8, "t", "Which resolution is needed to change a company's articles?", ["Ordinary resolution", "Special resolution (75%)", "Unanimous resolution only", "Board resolution only"], 1, "Articles are amended by special resolution (75%)."),
+  P(8, "t", "Are these statements about resolutions true or false?", [
+    { q: "(a) A special resolution needs a 75% majority of votes cast.", o: ["True", "False"], c: 0 },
+    { q: "(b) An ordinary resolution needs more than 50% of votes cast.", o: ["True", "False"], c: 0 }
+  ], "Ordinary: simple majority (over 50%). Special: at least 75%."),
+  S(8, "t", "Which duty requires a director to avoid a situation in which they have an interest that conflicts with the company's?", ["Section 172", "Section 175", "Section 174", "Section 171"], 1, "Section 175 CA 2006 is the duty to avoid conflicts of interest."),
+  S(8, "t", "Which of these is NOT one of the general duties of directors in CA 2006?", ["Duty to act within powers", "Duty to exercise independent judgment", "Duty to maximise dividends", "Duty to exercise reasonable care, skill and diligence"], 2, "There is no duty to maximise dividends. The duties are in ss171-177."),
+  S(8, "t", "The standard of the duty of care for a director (s174) is the higher of an objective test and:", ["A subjective test based on the director's own knowledge and experience", "The test for a trustee", "The duty owed to a creditor", "The test for an employee"], 0, "Section 174: a dual test: what a reasonably diligent person with the general knowledge, skill and experience reasonably expected, and the director's own actual knowledge."),
+  S(9, "t", "What is the minimum amount a company must have in nominal share capital and in cash for a public company's trading certificate?", ["£1", "£50,000", "£100,000", "£12,500"], 1, "A public company needs an allotted share capital of at least £50,000, with at least a quarter paid up."),
+  S(9, "t", "Which is NOT normally a permitted use of the share premium account?", ["Paying up bonus shares", "Writing off preliminary expenses", "Paying dividends", "Writing off the expenses of issuing shares"], 2, "Share premium is not distributable."),
+  P(9, "t", "Are these statements true or false?", [
+    { q: "(a) A debenture is a document that acknowledges a company's debt.", o: ["True", "False"], c: 0 },
+    { q: "(b) A floating charge can only be created by a public company.", o: ["True", "False"], c: 1 }
+  ], "A debenture evidences a debt and may be secured. Any company can create a floating charge."),
+  S(9, "t", "Which share type usually gives priority for a fixed dividend before ordinary shareholders?", ["Ordinary shares", "Preference shares", "Deferred shares", "Treasury shares"], 1, "Preference shares carry a priority fixed dividend."),
+  S(9, "e", "A company wants to give financial assistance to buy its own shares. Which statement reflects the position for a private company?", ["It is always an offence", "The general prohibition applies to public companies; private companies are not subject to it for their own shares", "It needs court approval in every case", "It is allowed only if the assets are fixed"], 1, "The statutory prohibition on financial assistance was removed for private companies (CA 2006), although it still applies to public companies acquiring shares in a public company."),
+  S(10, "t", "Which official is appointed to a company in compulsory liquidation initially?", ["The official receiver", "The Registrar", "The auditor", "The company secretary"], 0, "The official receiver becomes liquidator on the winding up order."),
+  S(10, "t", "A liquidator's main duty is to:", ["Rescue the company", "Realise assets and distribute the proceeds to creditors", "Continue trading forever", "Appoint directors"], 1, "Liquidation realises the assets and distributes them in the statutory order."),
+  P(10, "t", "Are these statements true or false?", [
+    { q: "(a) An administrator must act in the interests of the creditors as a whole.", o: ["True", "False"], c: 0 },
+    { q: "(b) Administration always ends with the company being dissolved.", o: ["True", "False"], c: 1 }
+  ], "The administrator acts for the creditors as a whole. Administration can end with a rescue, a CVA, or a move to liquidation or dissolution."),
+  S(10, "e", "Which creditor is paid first in the statutory order on a liquidation?", ["Unsecured creditors", "The holder of a fixed charge, from the proceeds of the asset charged", "Floating charge holders", "Shareholders"], 1, "Fixed charge holders are paid from the charged assets first, then expenses, preferential creditors, floating charge holders (after the prescribed part), unsecured creditors, then members."),
+  S(10, "t", "A creditors' voluntary liquidation is started by:", ["A court order", "A special resolution of members and a creditors' decision", "The Registrar", "HMRC"], 1, "Members pass a resolution, and creditors decide on the liquidator."),
+  S(11, "t", "Which standard of proof applies in a criminal trial?", ["Balance of probabilities", "Beyond reasonable doubt", "Reasonable suspicion", "Prima facie"], 1, "The prosecution must prove guilt beyond reasonable doubt."),
+  S(11, "t", "Under the Fraud Act 2006, which is NOT a way of committing fraud?", ["False representation", "Failing to disclose information", "Abuse of position", "Lawful negotiation"], 3, "The three routes are false representation, failing to disclose information and abuse of position."),
+  P(11, "e", "A nominated officer receives an internal report from a junior about a suspected money laundering transaction. The officer decides not to report to the NCA without a good reason.", [
+    { q: "(a) Could the nominated officer commit an offence?", o: ["Yes", "No"], c: 0 },
+    { q: "(b) Is it a defence to say the junior employee might have been mistaken?", o: ["Yes", "No"], c: 1 }
+  ], "A nominated officer who knows or suspects, or has reasonable grounds to suspect, money laundering and fails to disclose commits an offence. Possible error by the junior is not a defence if suspicion remains."),
+  S(11, "t", "Which authority receives suspicious activity reports (SARs) in the UK?", ["HMRC", "The National Crime Agency (UKFIU)", "Companies House", "The FCA"], 1, "SARs go to the National Crime Agency's UK Financial Intelligence Unit."),
+  S(11, "t", "Corporate manslaughter (Corporate Manslaughter and Corporate Homicide Act 2007) requires a gross breach of a duty of care arising from:", ["Senior management failure", "Any employee's mistake", "A shareholder vote", "A director's resignation"], 0, "The way activities are managed or organised by senior management must be a substantial element of the gross breach."),
+  S(12, "t", "A person who works under the control of another, with the personal service, and mutual obligations, is most likely:", ["A self-employed contractor", "An employee", "A volunteer", "A partner"], 1, "Control, mutuality of obligation and personal service point to employment."),
+  S(12, "t", "The statutory right to a written statement of employment particulars applies to:", ["Only employees", "Employees and workers from day one", "Only full time employees", "Only after 2 years"], 1, "Since April 2020, employees and workers are entitled to a written statement on or before the first day."),
+  P(12, "t", "Are these statements about wrongful dismissal true or false?", [
+    { q: "(a) It is a breach of contract by the employer.", o: ["True", "False"], c: 0 },
+    { q: "(b) It requires 2 years' service.", o: ["True", "False"], c: 1 }
+  ], "Wrongful dismissal is a common law breach of contract, usually dismissal without notice. It does not need a minimum period of service."),
+  S(12, "e", "Aurelia is made redundant. Which is correct?", ["She can claim a statutory redundancy payment if she has at least 2 years' continuous service", "She can claim whatever her length of service", "Redundancy pay is only for senior staff", "Her employer need not pay if profitable"], 0, "Statutory redundancy pay requires two years' continuous service."),
+  S(12, "t", "The right to be accompanied at a disciplinary hearing is by a:", ["Solicitor", "Work colleague or trade union representative", "Any family member", "No-one"], 1, "The statutory right is to be accompanied by a colleague or union representative."),
+  S(13, "t", "Under UK GDPR, the individual whose data is processed is called the:", ["Data controller", "Data subject", "Data processor", "Data owner"], 1, "A data subject is the identified or identifiable living individual."),
+  S(13, "t", "The right to have inaccurate personal data corrected is the right to:", ["Erasure", "Rectification", "Portability", "Restriction"], 1, "Rectification is the right to correct inaccurate or incomplete data."),
+  P(13, "t", "Are these statements true or false?", [
+    { q: "(a) A controller must carry out a data protection impact assessment for high-risk processing.", o: ["True", "False"], c: 0 },
+    { q: "(b) Controllers must keep personal data for as long as they like.", o: ["True", "False"], c: 1 }
+  ], "A DPIA is required for high-risk processing. Storage limitation means data must not be kept longer than necessary."),
+  S(13, "e", "A marketing email is sent to individuals without consent, unless there is a soft opt-in. Which UK law, in addition to UK GDPR, governs electronic marketing?", ["Privacy and Electronic Communications Regulations (PECR)", "Companies Act 2006", "Insolvency Act 1986", "Consumer Rights Act 2015"], 0, "PECR covers marketing calls, texts and emails.")
 ];
+
 
 
 </script>
@@ -1468,6 +1663,42 @@ var DIVE = [
   [90,"Cyclical maintenance provision","major overhaul provision","maintenance provision"]]}
 ];
 
+// ---- Extra prompts. G(prompt, {10:"Name;alias;alias|Name2", 30:..., 60:..., 85:..., 95:"the one rarest answer"}) ----
+function G(p, t) {
+  var a = [];
+  Object.keys(t).forEach(function (k) { t[k].split("|").forEach(function (s) { var f = s.split(";"); a.push([+k].concat(f)); }); });
+  DIVE.push({ p: p, a: a });
+}
+G("Name a piece of accounting software", {10:"Excel;microsoft excel|Xero|QuickBooks;quickbooks online|Sage;sage 50;sage accounting", 30:"FreeAgent|SAP|Oracle;oracle fusion|Zoho Books;zoho|KashFlow|FreshBooks|Microsoft Dynamics;dynamics 365;dynamics", 60:"NetSuite;oracle netsuite|Sage Intacct;intacct|Wave|Tally|ClearBooks;clear books|Pegasus Opera;opera|Workday|Pennylane", 85:"Sage 200|Xero Practice Manager|Unit4|Odoo|Dext;receipt bank|Avalara;avalara vat", 95:"Twinfield"});
+G("Name a UK accountancy firm", {10:"Deloitte|PwC;pricewaterhousecoopers;price waterhouse coopers|EY;ernst and young;ernst & young|KPMG", 30:"BDO|Grant Thornton|RSM|Mazars;forvis mazars|Crowe|Baker Tilly", 60:"PKF;pkf littlejohn|Moore Kingston Smith|Azets|Haysmacintyre;hays macintyre|Saffery|MHA|Evelyn Partners;smith and williamson;smith & williamson|Menzies|Cooper Parry|Xeinadin|Johnston Carmichael", 85:"Buzzacott|Haines Watts|Kreston Reeves|Price Bailey|Wilkins Kennedy|Duncan and Toplis;duncan & toplis|Streets|Sayer Vincent", 95:"Hazlewoods"});
+G("Name a currency", {10:"Pound sterling;pound;gbp;sterling|US dollar;dollar;usd|Euro;eur|Japanese yen;yen;jpy", 30:"Swiss franc;franc;chf|Canadian dollar;cad|Australian dollar;aud|Chinese yuan;yuan;renminbi;rmb|Indian rupee;rupee;inr", 60:"Swedish krona;krona;sek|Norwegian krone;krone;nok|Danish krone;dkk|South African rand;rand;zar|Brazilian real;real;brl|Mexican peso;peso;mxn|Singapore dollar;sgd|New Zealand dollar;nzd|Hong Kong dollar;hkd|Turkish lira;lira;try|Russian rouble;rouble;ruble", 85:"Polish zloty;zloty;pln|Czech koruna;koruna;czk|Thai baht;baht;thb|Israeli shekel;shekel;ils|Icelandic krona;isk|Hungarian forint;forint;huf|South Korean won;won;krw|Malaysian ringgit;ringgit;myr|Philippine peso;php|Indonesian rupiah;rupiah;idr", 95:"Kuwaiti dinar;kuwaiti dinar;dinar;kwd"});
+G("Name a way of making a payment", {10:"Cash|Debit card;card|Credit card|Cheque;check|Bank transfer;transfer", 30:"Direct debit|Standing order|BACS;bacs|Faster Payments;faster payment|CHAPS;chaps|PayPal|Apple Pay;google pay;contactless;mobile payment", 60:"SWIFT;swift transfer|Bill of exchange|Letter of credit;documentary credit|Promissory note|Open banking|Pay by link|Direct credit", 85:"Bankers draft;banker's draft|Money order;postal order|SEPA|Cryptocurrency;bitcoin|Barter|Digital wallet", 95:"Documentary collection"});
+G("Name something that can appear on a UK payslip", {10:"Gross pay;gross salary|Net pay;take-home pay|Income tax;paye;tax|National Insurance;ni", 30:"Pension contribution;pension|Student loan repayment;student loan|Tax code|Overtime|Bonus|Holiday pay", 60:"Statutory sick pay;ssp|Statutory maternity pay;smp|Employer pension contribution|Cycle to work deduction;cycle to work|Postgraduate loan|Attachment of earnings;court order|Payroll giving;charity donation|Commission", 85:"Season ticket loan|Benefits in kind;benefit in kind|Year to date figures;year to date|Gift Aid|Salary sacrifice|Union subscription;union fees|Statutory paternity pay;spp|Employment allowance", 95:"Child maintenance deduction"});
+G("Name a VAT term", {10:"Standard rate;standard rated;20%|Zero rated;zero rate|Exempt;exempt supply|VAT return;vat returns", 30:"Input tax;input vat|Output tax;output vat|Reduced rate;reduced rated;5%|VAT registration threshold;registration threshold|Tax point;time of supply|Making Tax Digital;mtd|Flat rate scheme;flat rate", 60:"Reverse charge;domestic reverse charge|Outside the scope;outside the scope of vat|Partial exemption|Cash accounting scheme;cash accounting|VAT invoice|Bad debt relief|Annual accounting scheme;annual accounting|Deregistration", 85:"Margin scheme|Second hand margin scheme|Option to tax|Retail schemes;retail scheme|Capital goods scheme|Import VAT;postponed vat accounting|Tour operators margin scheme|VAT group;group registration", 95:"Intrastat"});
+G("Name a type of insolvency or restructuring process in the UK", {10:"Liquidation;winding up|Administration;administrator|Bankruptcy|Receivership;receiver", 30:"Creditors voluntary liquidation;cvl|Company voluntary arrangement;cva|Individual voluntary arrangement;iva|Compulsory liquidation;compulsory winding up|Members voluntary liquidation;mvl|Administrative receivership;administrative receiver", 60:"Debt relief order;dro|Scheme of arrangement|Restructuring plan;part 26a restructuring plan|Debt management plan;dmp|Pre-pack administration;pre pack;prepack|Moratorium;part a1 moratorium", 85:"Sequestration|Trust deed;protected trust deed|Debt arrangement scheme|Striking off;voluntary strike off|Company dissolution;dissolution|Fast track voluntary arrangement", 95:"Liquidation committee"});
+G("Name a type of financial instrument", {10:"Shares;equities;stocks;ordinary shares|Bonds|Loans|Cash", 30:"Options;call option;put option|Futures|Forward contracts;forwards;forward contract|Swaps;interest rate swap|Gilts|Debentures|Preference shares|Derivatives;derivative", 60:"Treasury bills;t-bills;treasury bill|Commercial paper|Convertible bonds;convertible|Warrants|Exchange traded funds;etf;etfs|Certificates of deposit;cd|Unit trusts;mutual funds;funds|Credit default swaps;cds|REITs;real estate investment trust|Trade receivables", 85:"Mortgage-backed securities;mbs|Collateralised debt obligations;cdo|Contracts for difference;cfd|Floating rate notes;frn|Perpetual bonds;perpetuals;consols|Repurchase agreements;repos;repo|Asset-backed securities;abs", 95:"Catastrophe bonds;cat bonds"});
+G("Name a stock market, exchange or index", {10:"FTSE 100;ftse|London Stock Exchange;lse|NYSE;new york stock exchange|Nasdaq|Dow Jones;dow;djia|S&P 500;s and p 500;sp500", 30:"FTSE 250|AIM;alternative investment market|Nikkei 225;nikkei|DAX|CAC 40|Hang Seng|Euronext|FTSE All-Share;ftse all share", 60:"Shanghai Composite;shanghai stock exchange|Euro Stoxx 50|ASX 200;australian securities exchange|Sensex;bse|Nifty 50;nifty;nse|TSX;toronto stock exchange|Russell 2000|FTSE 350|KOSPI|Shenzhen stock exchange|Frankfurt stock exchange", 85:"IBEX 35|FTSE MIB|SMI;swiss market index|OMX Stockholm 30|Bovespa;ibovespa|JSE;johannesburg stock exchange|Tadawul|Straits Times Index;sti|Taiwan Weighted;taiex|MSCI World", 95:"AEX;amsterdam exchange index"});
+G("Name an internal control", {10:"Segregation of duties;separation of duties|Authorisation;authorisation limits;approval|Passwords;access controls;password|Bank reconciliations;bank reconciliation", 30:"Physical security;physical controls|Supervision;review|Budgetary control|Internal audit|Audit trail|Sequential numbering;pre-numbered documents|Dual signatories;dual authorisation|Stock counts;inventory counts;inventory count", 60:"Three-way matching;3 way match;three way match|Whistleblowing;whistleblowing hotline|Rotation of duties;staff rotation|Mandatory holidays|Credit checks;credit control|Exception reports|Control account reconciliations;control accounts|Verification of new suppliers;vendor verification|Management review", 85:"Positive pay|Lockbox|Imprest system;imprest|Fidelity insurance;fidelity guarantee|Two-factor authentication;mfa;2fa|Change controls|Code of conduct", 95:"Vendor master file review"});
+G("Name a type of fraud or accounting irregularity", {10:"Theft|Embezzlement;misappropriation|Bribery|Money laundering|Forgery", 30:"Fictitious revenue;fake sales;false revenue|Payroll fraud;ghost employees;ghost employee|Expense fraud;false expense claims|Window dressing|Creative accounting|Fake invoices;false invoicing;fraudulent invoices|Phishing;business email compromise;bec", 60:"Teeming and lading;lapping|Skimming|Channel stuffing|Cookie jar reserves;cookie jar accounting|Round-tripping;round tripping|Cut-off manipulation;cut off fraud|Big bath accounting;big bath|Kiting;cheque kiting|Ponzi scheme;ponzi|Insider dealing;insider trading", 85:"Bill and hold|Premature revenue recognition|Improper capitalisation;capitalising expenses|Off-balance sheet financing;off balance sheet|Management override|Transfer pricing manipulation|Related party concealment|Invoice factoring fraud", 95:"Pyramid scheme"});
+G("Name a company linked to a major accounting scandal", {10:"Enron|WorldCom;world com|Tesco|Lehman Brothers;lehman", 30:"Carillion|Wirecard|Parmalat|Arthur Andersen;andersen|Madoff;bernie madoff|Barings;barings bank|Maxwell;maxwell communications", 60:"Patisserie Valerie|Satyam|Toshiba|Olympus|Autonomy|Steinhoff|Luckin Coffee;luckin|Tyco|Xerox|Royal Ahold;ahold|BCCI", 85:"NMC Health|Adelphia|Waste Management|Sunbeam|Cendant|HealthSouth|Lernout and Hauspie;lernout & hauspie|Bre-X;bre x|Colonial Realty|Bernard L Madoff Investment Securities|Sino-Forest;sino forest", 95:"Livent"});
+G("Name a part of an annual report", {10:"Financial statements;accounts|Auditor's report;auditors report;independent auditors report|Directors' report;directors report|Strategic report", 30:"Chair's statement;chairman's statement;chairman's report;chair's letter|Chief executive's review;ceo review;chief executive's report|Notes to the accounts;notes to the financial statements|Remuneration report;directors remuneration report|Corporate governance statement;corporate governance report|Balance sheet;statement of financial position|Income statement;statement of profit or loss", 60:"Principal risks and uncertainties;principal risks;risk report|Section 172 statement;s172 statement|Viability statement|Audit committee report|Key performance indicators;kpis|Business model|Going concern statement;going concern|Statement of directors' responsibilities;directors responsibilities statement", 85:"Streamlined energy and carbon reporting;secr|TCFD disclosures;climate related disclosures;tcfd|Employee engagement statement|Stakeholder engagement;stakeholder engagement statement|Nomination committee report|Political donations|Research and development activities;r&d disclosure|Financial instruments disclosure|Post balance sheet events", 95:"Gender pay gap disclosure"});
+G("Name a taxable benefit in kind", {10:"Company car;car|Private medical insurance;health insurance;medical insurance|Fuel;private fuel;car fuel|Accommodation;living accommodation", 30:"Loans;beneficial loan;low interest loan;cheap loan|Gym membership|Vouchers;gift vouchers|Mobile phone;second phone|Childcare vouchers;childcare|Season ticket;travel", 60:"Relocation costs above limit;relocation|Private use of company asset;private use of asset|Cash-equivalent benefits|Employer-provided van;van;company van|Subscriptions;professional subscriptions|Use of a company yacht;yacht|Non-business entertainment;entertainment|Payment of personal bills;personal bills", 85:"Assets transferred to employee;asset transfer|Shares for below market value;shares|Bargain purchase of goods|Scholarships for employee children;scholarships|Employee liabilities paid by employer|Pension advice above limit", 95:"Car parking at home"});
+G("Name a type of capital allowance", {10:"Annual investment allowance;aia|Writing down allowance;wda|First year allowance;fya|Full expensing", 30:"Structures and buildings allowance;sba|Balancing allowance|Balancing charge|Main pool|Special rate pool", 60:"Small pools allowance;small pool allowance|Short-life asset;short life asset;sla|Enhanced capital allowance;eca|Research and development allowance;rda|Land remediation relief;lrr|Business premises renovation allowance;bpra", 85:"Mineral extraction allowance|Flat conversion allowance|Patent allowance|Dredging allowance|Know-how allowance|Contribution allowance", 95:"Freeport allowance"});
+G("Name a UK tax relief or allowance", {10:"Personal allowance|Marriage allowance|ISA;individual savings account;isa allowance|Pension tax relief;pension relief", 30:"Dividend allowance|Personal savings allowance;savings allowance|Trading allowance|Property allowance|Gift Aid|Annual exempt amount;cgt annual exempt amount|Private residence relief;main residence relief|Rent a room relief;rent-a-room", 60:"Business asset disposal relief;entrepreneurs relief|EIS;enterprise investment scheme|SEIS;seed enterprise investment scheme|VCT;venture capital trust|R&D tax relief;research and development relief|Patent box|Rollover relief|Loss relief;trading loss relief|Blind person's allowance;blind persons allowance", 85:"Investors relief|Gift hold-over relief;holdover relief|Business property relief|Agricultural property relief|Quick succession relief|Transferable nil rate band;residence nil rate band|Creative industry tax reliefs;creative tax relief|Share loss relief|Gift aid on shares", 95:"Social investment tax relief"});
+G("Name an element of the financial statements", {10:"Assets;asset|Liabilities;liability|Equity", 30:"Income;revenue|Expenses;expense", 60:"Gains|Losses", 95:"Contributions from owners"});
+G("Name a cost that can be included in the cost of property, plant and equipment", {10:"Purchase price|Delivery costs;transport costs;carriage|Installation costs;installation", 30:"Import duties;customs duty|Professional fees;legal fees|Site preparation;site preparation costs|Testing costs;costs of testing|Non-refundable purchase taxes", 60:"Assembly costs;assembly|Dismantling and restoration costs;dismantling costs;restoration costs|Borrowing costs;capitalised interest|Employee costs arising directly from construction", 85:"Initial delivery and handling|Trade discounts deducted;trade discounts|Foreign exchange on purchase|Fees for architects;architect fees|Costs of opening a new facility excluded", 95:"Expenditure on a major inspection"});
+G("Name a source of UK accounting or company law, rules or guidance", {10:"Companies Act 2006;companies act|IFRS;international financial reporting standards|UK GAAP;gaap|FRS 102;frs102", 30:"Insolvency Act 1986;insolvency act|FRS 101|FRS 105|Corporate Governance Code;uk corporate governance code|Listing Rules|Bribery Act 2010;bribery act|Proceeds of Crime Act 2002;poca|International Standards on Auditing;isa;isas", 60:"Money Laundering Regulations 2017;mlr 2017|Financial Services and Markets Act 2000;fsma|Disclosure Guidance and Transparency Rules;dtr|Stewardship Code;uk stewardship code|Ethical Standard;frc ethical standard|Small Companies Regulations|Large and Medium-sized Companies and Groups Regulations|Company Directors Disqualification Act 1986;cdda", 85:"Market Abuse Regulation;mar|Criminal Finances Act 2017|Economic Crime and Corporate Transparency Act 2023;ecct act|FRS 100|Prospectus Rules|Takeover Code;city code on takeovers|Limited Liability Partnerships Act 2000", 95:"Practice Note 10"});
+G("Name an International Standard on Auditing topic", {10:"Materiality;isa 320|Going concern;isa 570|Fraud;isa 240|Audit evidence;isa 500", 30:"Risk assessment;isa 315|Sampling;isa 530|Written representations;isa 580|Planning;isa 300|Analytical procedures;isa 520|Forming an opinion;isa 700|Overall objectives;isa 200|Group audits;isa 600", 60:"Key audit matters;isa 701|External confirmations;isa 505|Modifications to the opinion;isa 705|Emphasis of matter;isa 706|Other information;isa 720|Subsequent events;isa 560|Laws and regulations;isa 250|Communication with those charged with governance;isa 260|Engagement terms;isa 210|Documentation;isa 230", 85:"Related parties;isa 550|Accounting estimates;isa 540|Using the work of an auditor's expert;isa 620|Using internal audit;isa 610|Opening balances;isa 510|Service organisations;isa 402|Evaluation of misstatements;isa 450|Quality management;isa 220|Responses to assessed risks;isa 330|Communicating deficiencies in internal control;isa 265", 95:"Special considerations: audits of financial statements prepared using special purpose frameworks;isa 800"});
+G("Name a category of inventory", {10:"Raw materials;materials|Work in progress;wip|Finished goods", 30:"Goods for resale;trading stock;merchandise|Consumables;consumable stores|Spare parts;spares|Packaging;packaging materials", 60:"Components;parts|Stores|Fuel stocks;fuel|Samples;sample stock|Returns stock;returned goods|Goods on consignment;consignment stock", 85:"Obsolete inventory;obsolete stock|Damaged goods;damaged stock|Goods in transit|Bonded stock;bonded goods|Tools", 95:"By-products"});
+G("Name a basis for absorbing overheads", {10:"Direct labour hours;labour hours|Machine hours|Units produced;per unit;units", 30:"Direct labour cost;labour cost|Direct materials cost;material cost|Prime cost|Floor area;square footage", 60:"Headcount;number of employees|Sales value;revenue|Cost driver;activity driver|Number of batches;batches", 85:"Number of set-ups;set ups|Number of purchase orders;purchase orders|Number of inspections|Energy consumption;kilowatt hours", 95:"Number of machine movements"});
+G("Name a variance", {10:"Sales volume variance;sales volume|Sales price variance;sales price|Material price variance;material price;materials price|Labour rate variance;labour rate", 30:"Material usage variance;material usage;materials usage|Labour efficiency variance;labour efficiency|Variable overhead expenditure variance;variable overhead expenditure|Fixed overhead expenditure variance;fixed overhead expenditure|Idle time variance;idle time", 60:"Variable overhead efficiency variance;variable overhead efficiency|Fixed overhead volume variance;fixed overhead volume|Material mix variance;mix variance;material mix|Material yield variance;yield variance;material yield|Sales mix variance;sales mix|Sales quantity variance;sales quantity", 85:"Fixed overhead capacity variance;capacity variance|Fixed overhead efficiency variance|Planning variance|Operational variance|Market size variance|Market share variance", 95:"Revision variance"});
+G("Name a type of budget", {10:"Sales budget|Cash budget|Production budget|Master budget", 30:"Capital expenditure budget;capital budget|Flexed budget;flexible budget|Purchases budget;materials purchase budget|Labour budget;direct labour budget|Overheads budget;overhead budget|Incremental budget;incremental budgeting", 60:"Zero-based budget;zero based budget|Rolling budget;rolling forecast|Activity-based budget;activity based budget|Fixed budget;static budget|Direct materials usage budget;materials usage budget|Closing inventory budget;stock budget|Budgeted income statement", 85:"Participative budget;participative budgeting|Value proposition budget;value proposition budgeting|Beyond budgeting|Trade debtors budget;receivables budget|Budgeted balance sheet;budgeted statement of financial position", 95:"Priority-based budget;priority based budgeting"});
+G("Name a UK tax or company filing or form", {10:"Self assessment tax return;self assessment;sa100|VAT return|Corporation tax return;ct600|Confirmation statement;cs01|Annual accounts;statutory accounts", 30:"P60|P45|P11D|P45 leaver form|Payment on account|Full Payment Submission;fps|Payroll RTI;rti", 60:"Employer Payment Summary;eps|CIS return;cis300;construction industry scheme return|SA302;tax calculation|P14|P46(car)|Form 64-8;64-8|Notice of change of accounting reference date;ard", 85:"CT61|P11D(b);p11db|AA01|CH01|SH01;return of allotment of shares|MR01;registration of a charge|P32 payment summary;p32|Gift Aid claim;gift aid declaration", 95:"R&D claim notification;advance notification"});
+G("Name a user or stakeholder of financial statements", {10:"Shareholders;owners;investors|Lenders;banks|Employees|Customers|Suppliers;creditors|HMRC;tax authority;taxman|Management;directors", 30:"Potential investors|Analysts;financial analysts|Regulators|Government|Trade unions|Credit rating agencies;rating agencies|Competitors", 60:"The public;general public|Pressure groups;campaign groups|Prospective employees|Auditors|Researchers;academics|Financial press;journalists", 85:"Stock exchanges|Credit reference agencies;credit reference agency|Insurers|Lessors;landlords|Joint venture partners", 95:"Potential acquirers"});
+G("Name a method of audit sampling or selection", {10:"Random sampling;random|Systematic sampling;systematic|Judgemental sampling;judgemental;judgemental selection|Stratified sampling;stratified", 30:"Monetary unit sampling;mus;dollar unit sampling;value weighted sampling|Haphazard selection;haphazard|Block selection;block sampling|Cluster sampling;cluster", 60:"Attribute sampling|Variable sampling;variables sampling|Statistical sampling|Non-statistical sampling;non statistical sampling|Selecting all items;100% testing;100% examination;full population testing|Selecting key items;target testing;key item testing", 85:"Interval sampling|Probability proportional to size;pps|Sequential sampling;stop or go sampling|Discovery sampling|Difference estimation", 95:"Ratio estimation"});
+G("Name a stage or document in an audit", {10:"Planning|Engagement letter;letter of engagement|Audit report;auditors report|Completion;completion stage", 30:"Risk assessment|Interim audit;interim|Final audit;final fieldwork|Audit file;working papers;audit working papers|Management letter;letter of weakness|Representation letter;letter of representation;written representations|Audit strategy;overall audit strategy", 60:"Audit plan;detailed audit plan|Materiality assessment;materiality|Performance materiality|Clearly trivial threshold;trivial threshold|Understanding the entity|Acceptance procedures;client acceptance|Review of subsequent events;subsequent events review|Going concern review", 85:"Audit committee communication;report to those charged with governance;those charged with governance|Summary of unadjusted differences;schedule of uncorrected misstatements|Independence confirmation;independence declaration|Engagement quality review;eqr;engagement quality control review|Opening balances review|Lead schedule;lead schedules", 95:"Audit completion memorandum"});
+G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gross domestic product|Unemployment rate;unemployment|Interest rates;base rate;bank rate", 30:"RPI;retail price index|Exchange rate;exchange rates;currency rates|House price index;house prices|Trade balance;balance of trade|Retail sales|Consumer confidence", 60:"PMI;purchasing managers index|Producer price index;ppi|Current account balance;current account|Government borrowing;public sector net borrowing|Productivity;labour productivity|Money supply|Manufacturing output;industrial production|Wage growth;average earnings", 85:"Gilt yields;bond yields|Yield curve|Business investment|Terms of trade|Output gap|Core inflation|Job vacancies;vacancies", 95:"GDP deflator"});
+
 // Tiers: Plankton 10, School 30, Rare 60, Deep cut 85, One in a trillion 100 (one answer per prompt).
 (function () {
   DIVE.forEach(function (d) {
@@ -1475,6 +1706,12 @@ var DIVE = [
     d.a.forEach(function (e, i) { if (e[0] > top) { top = e[0]; ti = i; } });
     d.a.forEach(function (e, i) { var s = e[0]; e[0] = s <= 20 ? 10 : s <= 45 ? 30 : s <= 70 ? 60 : 85; if (i === ti) e[0] = 100; });
   });
+})();
+
+// "Too Clever": answers that sound obscure but are actually predictable (15 points).
+(function () {
+  var TC = ["Statement of retained earnings", "Other receivables", "Fixtures and fittings", "Double declining balance", "LIFO (not permitted under IAS 2)", "Operating profit margin", "VAT payable", "Debentures", "Business entity", "Semi-variable cost", "Allowance for receivables", "Standing orders", "Significant influence", "Fraud risk", "Bank of England", "Intangible assets", "Contract liabilities"];
+  DIVE.forEach(function (d) { d.a.forEach(function (e) { if (TC.indexOf(e[1]) >= 0 && e[0] < 100) e[0] = 15; }); });
 })();
 
 </script>
@@ -1762,38 +1999,59 @@ var DIVE = [
   function dsave(o) { try { localStorage.setItem(DKEY, JSON.stringify(o)); } catch (e) {} }
   function dnorm(s) {
     s = String(s).toLowerCase().replace(/&/g, " and ").replace(/['\u2019`]/g, "").replace(/[^a-z0-9\/ ]+/g, " ").replace(/\s+/g, " ").trim();
-    return s.replace(/^(the|a|an) /, "");
+    s = s.replace(/^(the|a|an) /, "");
+    s = s.replace(/\b(\w{3,})iz(e|ed|es|ing|ation|ations)\b/g, "$1is$2").replace(/\b(\w{2,})yz(e|ed|es|ing)\b/g, "$1ys$2").replace(/\b(behavi|colo|favo|labo|hono|neighbo|harbo|flavo|humo|rumo)(r|rs)\b/g, "$1ou$2").replace(/\bcenter(s?)\b/g, "centre$1").replace(/\bdefense\b/g, "defence").replace(/\blicense\b/g, "licence");
+    return s;
   }
   function lev(a, b) {
     var m = a.length, n = b.length, i, j, d = [];
-    if (Math.abs(m - n) > 2) return 9;
+    if (Math.abs(m - n) > 4) return 9;
     for (i = 0; i <= m; i++) { d[i] = [i]; }
     for (j = 1; j <= n; j++) d[0][j] = j;
     for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
     return d[m][n];
   }
+  function dnear(u, al) {
+    if (/[0-9]/.test(u) || /[0-9]/.test(al) || al.length < 5) return false;
+    // the start of the answer (most of it)
+    if (u.length >= 3 && u.length >= 0.5 * al.length && (u.length >= 4 || al.length <= 6) && al.indexOf(u) === 0) return true;
+    // spelling slips: allow roughly one wrong letter in five
+    var ok = al.length >= 14 ? 4 : al.length >= 11 ? 3 : al.length >= 8 ? 2 : 1;
+    if (Math.abs(u.length - al.length) <= 3 && lev(u, al) <= ok) return true;
+    // word by word: same number of words and each word is right or nearly right
+    var uw = u.split(" "), aw = al.split(" ");
+    if (uw.length === aw.length && uw.length > 1) {
+      return uw.every(function (w, i) { var x = aw[i]; return w === x || (x.length >= 4 && Math.abs(w.length - x.length) <= 2 && lev(w, x) <= (x.length >= 8 ? 2 : 1)); });
+    }
+    return false;
+  }
   function dmatch(prompt, text) {
-    var u = dnorm(text); if (!u) return -1;
-    var best = -1, bestLen = 0;
+    var u = dnorm(text); if (!u) return { i: -1 };
+    var best = -1, bestLen = 0, exact = true;
+    function take(idx, len, ex) { if (len >= bestLen && (ex || !exact || best < 0)) { if (!ex && exact && best >= 0) return; best = idx; bestLen = len; exact = ex; } }
     prompt.a.forEach(function (e, idx) {
       for (var k = 1; k < e.length; k++) {
-        var al = dnorm(e[k]), hit = false;
+        var al = dnorm(e[k]);
         if (!al) continue;
-        if (u === al) hit = true;
-        else if (al.length >= 6 && !/[0-9]/.test(al) && !/[0-9]/.test(u) && lev(u, al) <= (al.length >= 11 ? 2 : 1)) hit = true;
-        else if (al.length >= 7 && (" " + u + " ").indexOf(" " + al + " ") >= 0) hit = true;
-        if (hit && al.length >= bestLen) { best = idx; bestLen = al.length; }
+        if (u === al) take(idx, al.length + 100, true);
+        else if (u.length >= 5 && !/[0-9]/.test(u) && al.length > u.length && ((al.indexOf(u + " ") === 0 && u.length >= 0.4 * al.length) || (u.indexOf(" ") > 0 && al.slice(-(u.length + 1)) === " " + u && u.length >= 0.5 * al.length))) take(idx, al.length + 60, true);
+        else if (al.length >= 7 && (" " + u + " ").indexOf(" " + al + " ") >= 0) take(idx, al.length + 50, true);
+        else if (dnear(u, al)) take(idx, al.length, false);
       }
       var cn = dnorm(e[1]), sh = cn.replace(/ (cost|risk|threat|ratio)$/, "");
-      if (sh !== cn && sh.length >= 4 && u === sh && sh.length >= bestLen) { best = idx; bestLen = sh.length; }
-      if (u === cn || (cn.length >= 6 && !/[0-9]/.test(cn) && lev(u, cn) <= 1)) { if (cn.length >= bestLen) { best = idx; bestLen = cn.length; } }
+      if (sh !== cn && sh.length >= 4 && u === sh) take(idx, sh.length + 100, true);
+      if (u === cn) take(idx, cn.length + 100, true);
+      else if (u.length >= 5 && !/[0-9]/.test(u) && cn.length > u.length && ((cn.indexOf(u + " ") === 0 && u.length >= 0.4 * cn.length) || (u.indexOf(" ") > 0 && cn.slice(-(u.length + 1)) === " " + u && u.length >= 0.5 * cn.length))) take(idx, cn.length + 60, true);
+      else if (dnear(u, cn)) take(idx, cn.length, false);
     });
-    return best;
+    return { i: best, exact: exact };
   }
-  function dtier(sc) { return sc >= 100 ? "One in an Account-rillion" : sc >= 85 ? "Deep cut" : sc >= 60 ? "Rare" : sc >= 30 ? "School" : sc > 0 ? "Plankton" : "Nothing"; }
-  var DTIERS = [[10, "Plankton"], [30, "School"], [60, "Rare"], [85, "Deep cut"], [100, "One in an Account-rillion"]];
+  function dtier(sc) { return sc >= 100 ? "One in an Account-rillion" : sc >= 85 ? "Deep Cut" : sc >= 60 ? "Rare" : sc >= 30 ? "Schooler" : sc >= 15 ? "Too Clever" : sc > 0 ? "Plankton" : "No score"; }
+  var DTIERS = [[10, "Plankton", "#72B7D8"], [15, "Too Clever", "#A6A6B8"], [30, "Schooler", "#65B9A4"], [60, "Rare", "#54A4DC"], [85, "Deep Cut", "#A88BE0"], [100, "One in an Account-rillion", "#E3B65D"]];
+  function dclass(t) { return t >= 450 ? "One in an Account-rillion" : t >= 351 ? "Deep Cut" : t >= 251 ? "Rare" : t >= 151 ? "Schooler" : "Plankton"; }
+  function dm(n) { return String(n * 10).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " m"; }
   var seaAnim = 0;
-  function dsea(sc, animate) {
+  function dsea(sc, animate, noSub) {
     var cv = document.getElementById("seafull");
     if (!cv) { cv = document.createElement("canvas"); cv.id = "seafull"; cv.setAttribute("aria-hidden", "true"); document.body.insertBefore(cv, document.body.firstChild); }
     var P = 4, W = Math.max(60, Math.ceil(window.innerWidth / P)), H = Math.max(80, Math.ceil(window.innerHeight / P));
@@ -1821,6 +2079,7 @@ var DIVE = [
       px(g ? "#fff6c7" : "#ffe27a", pxx - 3, y1 + 3, 6, 6); px("#fff", pxx - 1, y1 + 4, 2, 2); px("rgba(255,246,199,.25)", pxx - 8, y1 - 1, 16, 2);
       px("#0b1b3a", 0, H - 6, W, 6);
       for (i = 0; i < W; i += 6) px("#12284f", i, H - 6 + (i % 4 ? 0 : 1), 3, 2);
+      if (noSub) { requestAnimationFrame(frame); return; }
       var bx = Math.round(W * 0.5 - 8 + Math.sin(now / 500) * 2), by = Math.round(sy);
       px("#f5c518", bx, by, 16, 7); px("#f5c518", bx + 4, by - 3, 6, 3); px("#c79a0a", bx, by + 5, 16, 2); px("#8fe0ff", bx + 11, by + 1, 3, 3); px("#4a4a4a", bx - 3, by + 2, 3, 3); px("#d33", bx + 6, by - 5, 1, 2);
       px("rgba(255,255,255,.75)", bx - 5 + (tm % 3), by + 1 - (tm % 4), 1, 1); px("rgba(255,255,255,.55)", bx - 7, by - 4 - (tm % 3), 1, 1);
@@ -1828,7 +2087,8 @@ var DIVE = [
     }
     frame();
   }
-  function dseaOff() { seaAnim++; var cv = document.getElementById("seafull"); if (cv) cv.remove(); document.body.classList.remove("indive"); }
+  function dsinkOff() { var l = document.getElementById("dsink"); if (l) l.remove(); }
+  function dseaOff() { dsinkOff(); seaAnim++; var cv = document.getElementById("seafull"); if (cv) cv.remove(); document.body.classList.remove("indive"); }
   function dseed(str) { var h = 1779033703 ^ str.length; for (var i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return function () { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
   function dpick(daily) {
     var idx = DIVE.map(function (_, i) { return i; });
@@ -1836,90 +2096,181 @@ var DIVE = [
     else idx = shuffle(idx);
     return idx.slice(0, DN);
   }
-  function dstart(daily) { stopTimer(); S.dive = { daily: daily, set: dpick(daily), i: 0, res: [], phase: "play", left: DSECS }; diveView(); }
-  function dfinish(ans) {
-    var D = S.dive, p = DIVE[D.set[D.i]], mi = ans === null ? -1 : dmatch(p, ans);
-    var sc = mi >= 0 ? p.a[mi][0] : 0;
-    D.res.push({ pi: D.set[D.i], ans: ans || "", mi: mi, sc: sc });
-    D.phase = "reveal"; stopTimer(); touch("dive"); save(); diveView();
+  function dtoday(o) { return o.daily && o.daily.date === dayKey() ? o.daily : null; }
+  function dstart(daily) {
+    stopTimer(); var o = dload(), td = dtoday(o), res = [], i = 0;
+    if (daily) { if (td && td.res && td.res.length >= DN && !td.done) { td.done = true; dsave(o); } if (td && td.done) { dview(); return; } if (td && td.res) { res = td.res.slice(0, DN); i = Math.min(DN - 1, res.length); } }
+    S.dive = { daily: daily, set: dpick(daily), i: i, res: res, phase: "ready", left: DSECS, pre: 3 }; diveView();
   }
-  function dmeter(sc) {
-    return "<div class='dmeter'><div class='dfill' style='width:" + Math.max(sc ? 6 : 0, sc) + "%'></div></div>";
+  function dview() { var td = dtoday(dload()); if (!td) return; S.dive = { daily: true, set: [], i: DN - 1, res: td.res, phase: "end", viewOnly: true }; diveView(); }
+  function dtot() { return S.dive.res.reduce(function (s, x) { return s + x.sc; }, 0); }
+  function dfinish(mi, ans) {
+    var D = S.dive, p = DIVE[D.set[D.i]], sc = mi >= 0 ? p.a[mi][0] : 0;
+    D.res.push({ pi: D.set[D.i], pt: p.p, an: mi >= 0 ? p.a[mi][1] : "", ans: ans || "", mi: mi, sc: sc });
+    if (D.daily) { var o = dload(); o.daily = { date: dayKey(), score: dtot(), res: D.res, done: false }; dsave(o); }
+    D.phase = mi >= 0 ? "sink" : "reveal"; stopTimer(); touch("dive"); save(); diveView();
   }
+  function dadvance() {
+    var D = S.dive, last = D.i >= DN - 1; stopTimer();
+    if (last) {
+      D.phase = "end"; var tot = dtot(), o = dload();
+      if (D.daily) { o.daily = { date: dayKey(), score: tot, res: D.res, done: true }; if (!o.best || tot > o.best) o.best = tot; o.played = (o.played || 0) + 1; }
+      else if (!o.pbest || tot > o.pbest) o.pbest = tot;
+      dsave(o);
+    } else { D.i++; D.phase = "ready"; D.pre = 3; D.left = DSECS; }
+    diveView();
+  }
+  function dcol(sc) { for (var i = 0; i < DTIERS.length; i++) if (DTIERS[i][0] === sc) return DTIERS[i][2]; return "#888"; }
+  function dflash() { var f = document.createElement("div"); f.className = "gflash"; document.body.appendChild(f); setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 1800); }
+  function dhud(D) { return "<div class='row sp dhud'><span class='pill'>Prompt " + (D.i + 1) + " of " + DN + "</span><span class='pill'>" + dtot() + " pts &middot; " + dm(dtot()) + "</span></div>"; }
   function diveView() {
     var D = S.dive, st = dload(), h;
     document.body.classList.add("indive");
+    if (!D || D.phase !== "sink") dsinkOff();
     if (!D) {
-      h = "<div class='eyebrow'>Accounting &middot; fun game</div><h1 class='hero'>Account-rillion</h1>" +
-        "<div class='card dhero'><p>You get a prompt such as <b>Name a financial statement</b> and " + DSECS + " seconds to type one answer. Your submarine dives deeper the rarer your answer is. Common answers are plankton (10 points), then school (30), rare (60), deep cut (85), and each prompt has one one-in-an-Account-rillion answer worth 100.</p>" +
-        "<p class='muted'>" + DN + " prompts a round, so 700 points is the best possible score. It covers accounting in general, not just the Business Law exam.</p>" +
-        "<div class='row'><button class='btn pri' id='dd'>Begin descent</button><button class='btn' id='dr'>Random descent</button></div>" +
-        "<p class='muted' style='margin:12px 0 0'>Today's dive is the same set of prompts all day. " + (st.daily && st.daily.date === dayKey() ? "You scored <b>" + st.daily.score + "</b> today." : "You haven't played it yet today.") + (st.best ? " Your best score is <b>" + st.best + "</b>." : "") + "</p></div>" +
-        "<div class='card'><h2>How answers are scored</h2><p class='muted'>My answer lists are fixed and I placed each answer in a tier by how well known I think it is, so the tiers are my own judgement, not data from other players. If a correct answer isn't recognised, you will see the full list after each prompt.</p></div>";
+      var td = dtoday(st), doneToday = td && td.done, resume = td && !td.done && td.res && td.res.length;
+      h = "<div class='eyebrow'>Accounting &middot; fun game</div><h1 class='hero dpix'>Account-rillion</h1>" +
+        "<div class='card dhero'><div class='dpx'>Daily dive</div>";
+      if (doneToday) h += "<p>You've done today's dive. Your daily score is <b>" + td.score + "</b> (" + dm(td.score) + ", " + esc(dclass(td.score)) + ").</p><p class='muted'>The next daily dive unlocks at midnight in <b id='dcd'></b>.</p><div class='row'><button class='btn pri' id='dlog'>View my dive log</button><button class='btn' id='dr'>Keep diving</button></div><p class='muted' style='margin:12px 0 0'>Keep diving is for practice and doesn't change your daily score.</p>";
+      else h += "<p>You get " + DN + " prompts and " + DSECS + " seconds each. Every point is 10 metres of depth, and you only get one daily dive. It resets at midnight.</p><div class='row'><button class='btn pri' id='dd'>" + (resume ? "Continue daily descent" : "Begin daily descent") + "</button><button class='btn' id='dr'>Practice dive</button></div><p class='muted' style='margin:12px 0 0'>Practice dives never touch your daily score.</p>";
+      h += "<p class='muted' style='margin:12px 0 0'>" + (st.best ? "Best daily score: <b>" + st.best + "</b>. " : "") + (st.pbest ? "Best practice score: <b>" + st.pbest + "</b>." : "") + "</p></div>";
+      h += "<div class='card dhero'><div class='dpx'>The depths</div><div class='dleg big'>"; DTIERS.forEach(function (t) { h += "<div class='dl'><i style='background:" + t[2] + "'></i><b>" + t[0] + "</b> " + t[1] + "</div>"; }); h += "</div>" +
+        "<p class='muted'>Name something that fits the prompt. Rarer answers sink deeper and score more. The best possible is 700 points and 7,000 m, and each prompt has exactly one top answer. It covers accounting in general, not just the Business Law exam.</p>" +
+        "<p class='muted'>My answer lists are fixed and I placed each answer in a tier by how well known I think it is, so the tiers are my own judgement, not data from other players.</p></div>";
       app.innerHTML = h; dsea(0, false);
-      document.getElementById("dd").onclick = function () { dstart(true); };
-      document.getElementById("dr").onclick = function () { dstart(false); };
+      var b1 = document.getElementById("dd"); if (b1) b1.onclick = function () { dstart(true); };
+      var b2 = document.getElementById("dr"); if (b2) b2.onclick = function () { dstart(false); };
+      var b3 = document.getElementById("dlog"); if (b3) b3.onclick = dview;
+      if (doneToday) {
+        var tick = function () { var el = document.getElementById("dcd"); if (!el) return; var n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), s = Math.max(0, Math.floor((m - n) / 1000)), z = function (x) { return (x < 10 ? "0" : "") + x; }; el.textContent = z(Math.floor(s / 3600)) + ":" + z(Math.floor(s % 3600 / 60)) + ":" + z(s % 60); if (s === 0) diveView(); };
+        tick(); stopTimer(); timer = setInterval(tick, 1000);
+      }
       return;
     }
     var p = DIVE[D.set[D.i]];
+    if (D.phase === "ready") {
+      h = dhud(D) + "<div class='card dq dg'><div class='muted'>Get ready</div><h2 class='dprompt'>" + esc(p.p) + "</h2><div class='dpre' id='dpre'>" + D.pre + "</div></div>";
+      app.innerHTML = h; dsea(0, false); stopTimer();
+      timer = setInterval(function () {
+        D.pre--; var el = document.getElementById("dpre");
+        if (D.pre <= 0) { D.phase = "play"; D.left = DSECS; diveView(); } else if (el) el.textContent = D.pre;
+      }, 1000);
+      return;
+    }
     if (D.phase === "play") {
-      h = "<div class='row sp'><span class='pill'>Prompt " + (D.i + 1) + " of " + DN + "</span><span class='timer' id='dt'>" + D.left + "s</span></div>" +
+      h = dhud(D) + "<div class='row sp' style='margin-top:10px'><span class='muted'>Time</span><span class='timer' id='dt'>" + D.left + "s</span></div>" +
         "<div class='prog' style='margin:10px 0'><div class='bar-fill' id='dbar' style='width:" + (100 * D.left / DSECS) + "%'></div></div>" +
-        "<div class='card dq dg'><h2 class='dprompt'>" + esc(p.p) + "</h2><input class='in' id='dans' type='text' autocomplete='off' autocapitalize='off' spellcheck='false' placeholder='Type one answer' aria-label='Your answer'>" +
+        "<div class='card dq dg'><h2 class='dprompt'>" + esc(p.p) + "</h2><input class='in' id='dans' type='text' autocomplete='off' autocapitalize='off' spellcheck='false' placeholder='Type one answer, then press Enter' aria-label='Your answer'>" +
+        "<div class='dmsg' id='dmsg' aria-live='polite'></div>" +
         "<div class='row' style='margin-top:12px'><button class='btn pri' id='dgo'>Submit</button><button class='btn ghost' id='dskip'>Skip</button></div></div>";
-      app.innerHTML = h;
-      dsea(0, true);
-      var inp = document.getElementById("dans");
+      app.innerHTML = h; dsea(0, false);
+      var inp = document.getElementById("dans"), msg = document.getElementById("dmsg"), sug = null, done = false;
       try { inp.focus(); } catch (e) {}
-      var done = false;
-      function go(v) { if (done) return; done = true; dfinish(v); }
-      document.getElementById("dgo").onclick = function () { go(inp.value); };
-      document.getElementById("dskip").onclick = function () { go(null); };
-      inp.onkeydown = function (e) { if (e.key === "Enter") go(inp.value); };
+      function fin(mi, txt) { if (done) return; done = true; dfinish(mi, txt); }
+      function shake() { inp.classList.remove("dshake"); void inp.offsetWidth; inp.classList.add("dshake"); }
+      function submit() {
+        if (done) return;
+        if (sug !== null) { fin(sug, inp.value); return; }
+        var v = inp.value; if (!dnorm(v)) { shake(); msg.textContent = "Type an answer first."; return; }
+        var m = dmatch(p, v);
+        if (m.i < 0) { shake(); msg.textContent = "I don't recognise that one. Try another answer."; return; }
+        if (!m.exact) {
+          sug = m.i; msg.innerHTML = "Did you mean <b>" + esc(p.a[m.i][1]) + "</b>? Press Enter or <button class='btn ghost' id='dyes'>Yes, use it</button> or keep typing to change it.";
+          var y = document.getElementById("dyes"); if (y) y.onclick = function () { fin(sug, inp.value); };
+          return;
+        }
+        fin(m.i, v);
+      }
+      document.getElementById("dgo").onclick = submit;
+      document.getElementById("dskip").onclick = function () { fin(-1, null); };
+      inp.oninput = function () { if (sug !== null) { sug = null; msg.textContent = ""; } };
+      inp.onkeydown = function (e) { if (e.key === "Enter") submit(); };
       stopTimer();
       timer = setInterval(function () {
         D.left--;
         var t = document.getElementById("dt"), b = document.getElementById("dbar");
-        if (t) t.textContent = Math.max(D.left, 0) + "s"; if (b) b.style.width = Math.max(0, 100 * D.left / DSECS) + "%";
-        if (D.left <= 0) { var el = document.getElementById("dans"); go(el ? el.value : null); }
+        if (t) { t.textContent = Math.max(D.left, 0) + "s"; t.className = "timer" + (D.left <= 5 ? " danger" : D.left <= 10 ? " warn" : ""); }
+        if (b) { b.style.width = Math.max(0, 100 * D.left / DSECS) + "%"; b.className = "bar-fill" + (D.left <= 5 ? " danger" : D.left <= 10 ? " warn" : ""); }
+        if (D.left <= 0) { var el = document.getElementById("dans"), v = el ? el.value : "", mm = dnorm(v) ? dmatch(p, v) : { i: -1 }; fin(mm.i, v); }
       }, 1000);
+      return;
+    }
+    if (D.phase === "sink") {
+      var rs = D.res[D.res.length - 1], H = Math.max(80, Math.ceil(window.innerHeight / 4)), cy = function (s) { return (14 + s / 100 * (H - 30)) * 4; };
+      app.innerHTML = dhud(D); dsea(0, false, true); dsinkOff();
+      var L = document.createElement("div"); L.id = "dsink"; var lh = "";
+      DTIERS.forEach(function (t) { lh += "<div class='dmark' data-s='" + t[0] + "' style='top:" + cy(t[0]) + "px'><span><i style='background:" + t[2] + "'></i>" + t[1] + " &middot; " + dm(t[0]) + "</span></div>"; });
+      lh += "<div class='dbox' id='dbox' style='border-color:" + dcol(rs.sc) + "'>" + esc(DIVE[rs.pi].a[rs.mi][1]) + "</div><div class='dread' id='dread'></div>" +
+        "<div class='dbtns'><button class='btn' id='dsee'>See all answers</button><button class='btn pri' id='dskipn'>" + (D.i >= DN - 1 ? "See my dive log" : "Next prompt") + "</button></div>";
+      L.innerHTML = lh; document.body.appendChild(L);
+      var box = document.getElementById("dbox"), rd = document.getElementById("dread"), marks = L.querySelectorAll(".dmark"), cv = document.getElementById("seafull"), tok = ++seaAnim;
+      var cx = cv && cv.getContext ? (function () { try { return cv.getContext("2d"); } catch (er) { return null; } })() : null;
+      var CW = cv ? cv.width : 100, CH = cv ? cv.height : H, WH = CH * 5, wy = function (s) { return 14 + s / 100 * (WH - 30); };
+      var startY = 12, endY = wy(rs.sc), anchor = CH * 0.34, st0 = Date.now(), dur = calm ? 400 : 1500 + rs.sc * 34, landed = false;
+      document.getElementById("dskipn").onclick = function () { dsinkOff(); dadvance(); };
+      document.getElementById("dsee").onclick = function () { stopTimer(); dsinkOff(); D.phase = "reveal"; diveView(); };
+      function px(c, x, y, w, h) { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); }
+      function water(f) { var r = Math.round(70 - 66 * f), g = Math.round(170 - 150 * f), b = Math.round(235 - 190 * f); return "rgb(" + r + "," + g + "," + b + ")"; }
+      function draw(cam, by, now) {
+        var i, y, tm = Math.floor(now / 350);
+        px("#cfe9ff", 0, Math.min(CH, Math.max(0, 0 - cam)), CW, Math.max(0, 10 - cam));
+        for (y = 0; y < CH; y += 2) { var w = cam + y; if (w < 10) continue; px(water(Math.min(1, (w - 10) / WH)), 0, y, CW, 2); }
+        if (cam < 12) for (i = 0; i < CW; i += 4) px("#b6e1ff", i + (((i >> 2) + tm) % 2 ? 0 : 2), 10 - cam, 3, 1);
+        for (i = 0; i < 80; i++) { var sx = (i * 37 + tm * ((i % 3) + 1) * 0.5 + Math.sin(now / 900 + i) * 3) % CW, swy = (i * 131) % WH, sy = swy - cam; if (sy > 0 && sy < CH) px("rgba(255,255,255,.4)", sx, sy, 1, 1 + (i % 3 === 0 ? 1 : 0)); }
+        function fish(x, wyv, c) { var yy = wyv - cam; if (yy < -10 || yy > CH + 10) return; px(c, x, yy, 6, 3); px(c, x + 6, yy - 1, 1, 5); px("#111", x + 1, yy, 1, 1); }
+        for (i = 0; i < 5; i++) fish(CW * (0.1 + i * 0.19) + (tm % 2), wy(30) + (i % 2) * 6, "#ffb36b");
+        for (i = 0; i < 7; i++) fish(CW * (0.05 + i * 0.14) + ((tm + i) % 2), wy(10) + (i % 3) * 5, "#bfe8d0");
+        var jy = wy(60) - cam; if (jy > -12 && jy < CH + 12) { var jx = CW * 0.78; px("#e58cff", jx, jy - 4, 10, 4); px("#c05ee6", jx + 1, jy, 1, 5 + tm % 2); px("#c05ee6", jx + 4, jy, 1, 6); px("#c05ee6", jx + 8, jy, 1, 4 + tm % 2); }
+        var ay = wy(85) - cam; if (ay > -14 && ay < CH + 14) { var ax = CW * 0.12; px("#3b3f5c", ax, ay - 4, 14, 7); px("#ffe27a", ax + 14, ay - 1, 2, 2); px("#ffe27a", ax + 18, ay - 9, 1, 7); px("#ffe27a", ax + 17, ay - 10, 3, 2); px("#fff", ax + 2, ay - 2, 1, 1); }
+        var py = wy(100) + 8 - cam; if (py > -10 && py < CH + 10) { px(tm % 2 ? "#fff6c7" : "#ffe27a", CW * 0.5 - 3, py, 6, 6); px("#fff", CW * 0.5 - 1, py + 1, 2, 2); }
+        var fl = WH - cam; if (fl < CH) { px("#0b1b3a", 0, Math.max(0, fl), CW, CH); for (i = 0; i < CW; i += 6) px("#12284f", i, Math.max(0, fl) + (i % 4 ? 0 : 1), 3, 2); }
+        if (!landed) for (i = 0; i < 6; i++) px("rgba(255,255,255,.7)", CW * 0.5 + Math.sin(now / 160 + i * 2) * 6, by - 8 - i * 5 - ((now / 40 + i * 7) % 12), 1, 1);
+      }
+      (function fall() {
+        if (tok !== seaAnim || !document.body.contains(box)) return;
+        var now = Date.now(), p = Math.min(1, (now - st0) / dur), ez = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, bw = startY + (endY - startY) * ez;
+        var cam = Math.min(Math.max(0, bw - anchor), WH - CH), by = bw - cam, sw = (1 - p) * Math.sin(p * 12) * 14;
+        if (cx) draw(cam, by, now);
+        box.style.top = (by * 4) + "px"; box.style.transform = "translate(calc(-50% + " + sw + "px), -50%) rotate(" + (sw * 0.4) + "deg)";
+        Array.prototype.forEach.call(marks, function (m, k) { var ms = DTIERS[k][0], my = (wy(ms) - cam) * 4; m.style.top = my + "px"; if (bw >= wy(ms) - 2) m.classList.add("hit"); });
+        if (p < 1) { requestAnimationFrame(fall); return; }
+        if (!landed) {
+          landed = true; box.style.transform = "translate(-50%, -50%)"; box.classList.add("land");
+          rd.style.top = (by * 4 + 46) + "px"; rd.innerHTML = "<b>" + dm(rs.sc) + "</b><span>" + esc(dtier(rs.sc)) + " &middot; +" + rs.sc + " points</span>"; rd.classList.add("on");
+          if (rs.sc === 100) dflash();
+          stopTimer(); timer = setTimeout(function () { if (S.dive === D && D.phase === "sink") { dsinkOff(); dadvance(); } }, 2800);
+        }
+        requestAnimationFrame(fall);
+      })();
       return;
     }
     if (D.phase === "reveal") {
       var r = D.res[D.res.length - 1], last = D.i >= DN - 1;
-      h = "<div class='row sp'><span class='pill'>Prompt " + (D.i + 1) + " of " + DN + "</span><span class='pill'>Total " + D.res.reduce(function (s, x) { return s + x.sc; }, 0) + "</span></div>" +
-        "<div class='card dg'><div class='dprompt'>" + esc(p.p) + "</div>";
-      h += "<div class='dleg'>";
-      DTIERS.forEach(function (t) { h += "<div class='dl" + (r.sc === t[0] ? " on" : "") + "'><b>" + t[0] + "</b> " + t[1] + "</div>"; });
-      h += "</div>";
-      if (r.mi >= 0) h += "<div class='dscore'>+" + r.sc + "</div><div class='muted'>" + esc(dtier(r.sc)) + " &middot; you said <b>" + esc(r.ans) + "</b> (" + esc(p.a[r.mi][1]) + ")</div>";
+      h = dhud(D) + "<div class='card dg'><div class='dprompt'>" + esc(p.p) + "</div>";
+      if (r.mi >= 0) h += "<div class='dtierchip' style='background:" + dcol(r.sc) + "'>" + esc(dtier(r.sc)) + "</div><div class='dscore" + (r.sc === 100 ? " gold" : "") + "' id='dsc'>+" + r.sc + "</div><div class='muted'>" + dm(r.sc) + " deeper &middot; you said <b>" + esc(r.ans) + "</b> (" + esc(p.a[r.mi][1]) + ")</div>";
       else h += "<div class='dscore zero'>0</div><div class='muted'>" + (r.ans ? "I didn't recognise <b>" + esc(r.ans) + "</b>. It may still be valid, but it isn't on my list." : "No answer.") + "</div>";
       h += "<details class='dall'" + (r.mi < 0 ? " open" : "") + "><summary>See all the answers</summary>";
       p.a.slice().sort(function (x, y) { return y[0] - x[0]; }).forEach(function (e) {
-        h += "<div class='dans" + (e === p.a[r.mi] ? " me" : "") + "'><span>" + esc(e[1]) + "</span><b>" + e[0] + "</b></div>";
+        h += "<div class='dans" + (e === p.a[r.mi] ? " me" : "") + "'><span><i class='dd' style='background:" + dcol(e[0]) + "'></i>" + esc(e[1]) + "</span><b>" + e[0] + "</b></div>";
       });
-      h += "</details><div class='row' style='margin-top:14px'><button class='btn pri' id='dnext'>" + (last ? "See my result" : "Next prompt") + "</button></div></div>";
+      h += "</details><div class='row' style='margin-top:14px'><button class='btn pri' id='dnext'>" + (last ? "See my dive log" : "Next prompt") + "</button></div></div>";
       app.innerHTML = h;
       dsea(r.sc, true);
-      document.getElementById("dnext").onclick = function () {
-        if (last) { D.phase = "end"; var tot = D.res.reduce(function (s, x) { return s + x.sc; }, 0), o = dload();
-          if (!o.best || tot > o.best) o.best = tot; o.played = (o.played || 0) + 1; if (D.daily && (!o.daily || o.daily.date !== dayKey() || tot > o.daily.score)) o.daily = { date: dayKey(), score: tot }; dsave(o); }
-        else { D.i++; D.phase = "play"; D.left = DSECS; }
-        diveView();
-      };
+      if (r.sc === 100) setTimeout(dflash, 400 + 1000 * 0 + r.sc * 14);
+      document.getElementById("dnext").onclick = dadvance;
       return;
     }
-    var total = D.res.reduce(function (s, x) { return s + x.sc; }, 0), hit = D.res.filter(function (x) { return x.mi >= 0; }).length;
-    var tier = total >= 420 ? "Deep cut diver" : total >= 280 ? "Rare finder" : total >= 140 ? "School spotter" : "Plankton paddler";
-    h = "<div class='eyebrow'>" + (D.daily ? "Today's dive" : "Random dive") + " complete</div><h1 class='hero'>" + total + " points</h1>" +
-      "<div class='card'><div class='dtier'>" + tier + "</div><div class='muted'>" + hit + " of " + DN + " answers recognised. Best possible: 700. Your best: " + (dload().best || total) + ".</div></div>" +
-      "<div class='card'><h2>Your answers</h2>";
+    var total = dtot(), hit = D.res.filter(function (x) { return x.mi >= 0; }).length, cls = dclass(total);
+    h = "<div class='eyebrow'>" + (D.daily ? "Daily dive" : "Practice dive (doesn't count)") + " complete</div><h1 class='hero'><span data-count='" + total + "'>" + total + "</span> points</h1>" +
+      "<div class='card dg'><div class='dtierchip' style='background:" + dcol(total >= 450 ? 100 : total >= 351 ? 85 : total >= 251 ? 60 : total >= 151 ? 30 : 10) + "'>" + esc(cls) + "</div><div class='dtier'>" + dm(total) + " deep</div><div class='muted'>" + hit + " of " + DN + " answers recognised. Best possible: 700 points and 7,000 m. Your best daily: " + (dload().best || total) + ".</div>" +
+      "<div class='muted' style='margin-top:6px'>Overall ranks: 0-150 Plankton, 151-250 Schooler, 251-350 Rare, 351-449 Deep Cut, 450+ One in an Account-rillion.</div></div>" +
+      "<div class='card dg'><h2>Dive log</h2>";
     D.res.forEach(function (x) {
-      var pp = DIVE[x.pi];
-      h += "<div class='drow'><div class='dpr'>" + esc(pp.p) + "</div><div class='row sp'><span>" + (x.ans ? esc(x.ans) : "<i>no answer</i>") + "</span><b>" + x.sc + "</b></div>" + dmeter(x.sc) + "</div>";
+      h += "<div class='drow'><div class='dpr'>" + esc(x.pt || (DIVE[x.pi] ? DIVE[x.pi].p : "")) + "</div><div class='row sp'><span>" + (x.ans ? esc(x.ans) : "<i>no answer</i>") + "</span><b>" + x.sc + " pts</b></div><div class='row sp muted'><span>" + (x.mi >= 0 ? "<i class='dd' style='background:" + dcol(x.sc) + "'></i>" + esc(dtier(x.sc)) : "No score") + "</span><span>" + dm(x.sc) + "</span></div></div>";
     });
-    h += "</div><div class='row'><button class='btn pri' id='dagain'>Dive again</button><button class='btn' id='dhome'>Back</button></div>";
-    app.innerHTML = h; dsea(Math.min(100, Math.round(total / 7)), true);
+    h += "</div><div class='row'><button class='btn pri' id='dagain'>Keep diving</button><button class='btn' id='dhome'>Back</button></div>";
+    app.innerHTML = h; dsea(Math.min(100, Math.round(total / 7)), true); countUps();
+    if (total >= 450) setTimeout(dflash, 600);
     document.getElementById("dagain").onclick = function () { dstart(false); };
     document.getElementById("dhome").onclick = function () { S.dive = null; diveView(); };
   }
@@ -2253,6 +2604,35 @@ var DIVE = [
   // ---------- boot ----------
   function start(d) { if (d && d.tab) S.tab = d.tab; render(); }
   try { var hot = window.claude && window.claude.hot; if (hot && hot.ready) hot.ready(start); else start({}); } catch (e) { start({}); }
+})();
+
+/* Rounded custom dropdowns (wraps native selects; native stays as the source of truth) */
+(function () {
+  function closeAll(except) { document.querySelectorAll(".sdd.open").forEach(function (d) { if (d !== except) d.classList.remove("open"); }); }
+  function enhance(sel) {
+    if (sel.dataset.dd) return; sel.dataset.dd = "1";
+    var wrap = document.createElement("div"); wrap.className = "sdd";
+    var btn = document.createElement("button"); btn.type = "button"; btn.className = "ddb"; btn.setAttribute("aria-haspopup", "listbox");
+    var list = document.createElement("div"); list.className = "ddl"; list.setAttribute("role", "listbox");
+    sel.parentNode.insertBefore(wrap, sel); wrap.appendChild(sel); wrap.appendChild(btn); wrap.appendChild(list);
+    sel.classList.add("ddnative"); sel.tabIndex = -1;
+    function label() { var o = sel.options[sel.selectedIndex]; btn.textContent = o ? o.textContent : ""; }
+    function build() {
+      list.innerHTML = "";
+      Array.prototype.forEach.call(sel.options, function (o, i) {
+        var it = document.createElement("div"); it.className = "ddi" + (i === sel.selectedIndex ? " on" : ""); it.setAttribute("role", "option"); it.textContent = o.textContent;
+        it.onclick = function (e) { e.stopPropagation(); sel.selectedIndex = i; sel.dispatchEvent(new Event("change", { bubbles: true })); label(); wrap.classList.remove("open"); };
+        list.appendChild(it);
+      });
+    }
+    btn.onclick = function (e) { e.stopPropagation(); var o = !wrap.classList.contains("open"); closeAll(wrap); if (o) { build(); wrap.classList.add("open"); var on = list.querySelector(".on"); if (on && on.scrollIntoView) on.scrollIntoView({ block: "nearest" }); } else wrap.classList.remove("open"); };
+    btn.onkeydown = function (e) { if (e.key === "Escape") wrap.classList.remove("open"); };
+    sel.addEventListener("change", label); label();
+  }
+  function scan() { document.querySelectorAll("select:not([data-dd])").forEach(enhance); }
+  document.addEventListener("click", function () { closeAll(); });
+  var t = null; new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 0); }).observe(document.body, { childList: true, subtree: true });
+  scan();
 })();
 
 </script>
