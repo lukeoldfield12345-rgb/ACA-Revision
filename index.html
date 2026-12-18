@@ -3,92 +3,169 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ACA Business Law Revision</title>
+<title>ACA Revision</title>
 <meta name="claude:search" content="A revision app for the ICAEW ACA Certificate Level Business Law exam. It has flashcards of key definitions, topic-based practice questions and exam-style multiple choice, multi-part and multiple response questions with a timed mock mode. Tracks progress per syllabus area. Looks like a clean study app with cards and quizzes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("aca-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
 :root{
-  --bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#5d6877;--line:#dfe3e9;
-  --acc:#1f4e79;--acc2:#e8f0f8;--ok:#1b7f4c;--okbg:#e5f5ec;--bad:#b3342b;--badbg:#fbe9e7;--warn:#9a6a00;--warnbg:#fff4d6;
+  --bg:#f4f5fb;--bg2:#eceefa;--card:#ffffff;--ink:#141824;--mut:#6a7286;--line:#e4e7f1;
+  --acc:#4f46e5;--acc2:#eeeefe;--accink:#ffffff;--grad:linear-gradient(135deg,#4f46e5 0%,#7c5cf0 100%);
+  --ok:#0f9d6b;--okbg:#e6f7f0;--bad:#d83a56;--badbg:#fdecef;--warn:#b7791f;--warnbg:#fff4de;
+  --sh1:0 1px 2px rgba(20,24,36,.05),0 1px 1px rgba(20,24,36,.03);
+  --sh2:0 1px 2px rgba(20,24,36,.04),0 10px 30px -8px rgba(40,44,90,.14);
+  --r:18px;--ease:cubic-bezier(.22,.8,.3,1);
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#12161c;--card:#1b2129;--ink:#e8ecf1;--mut:#9aa6b5;--line:#2b3440;--acc:#7db4e8;--acc2:#20303f;--ok:#58c58a;--okbg:#16301f;--bad:#f08178;--badbg:#3a1c1a;--warn:#e7b94a;--warnbg:#38300f}
+  :root:not([data-theme=light]){--bg:#0c0f17;--bg2:#10141f;--card:#151a26;--ink:#eceff7;--mut:#8f98ad;--line:#232a3a;
+    --acc:#8b8dfa;--acc2:#1d2140;--accink:#0c0f17;--grad:linear-gradient(135deg,#7b7ff5 0%,#a58bfa 100%);
+    --ok:#4fd1a1;--okbg:#10291f;--bad:#ff7a90;--badbg:#341820;--warn:#f0b955;--warnbg:#33290f;
+    --sh1:0 1px 2px rgba(0,0,0,.4);--sh2:0 1px 2px rgba(0,0,0,.4),0 14px 34px -10px rgba(0,0,0,.6)}
 }
+:root[data-theme=dark]{--bg:#0c0f17;--bg2:#10141f;--card:#151a26;--ink:#eceff7;--mut:#8f98ad;--line:#232a3a;
+    --acc:#8b8dfa;--acc2:#1d2140;--accink:#0c0f17;--grad:linear-gradient(135deg,#7b7ff5 0%,#a58bfa 100%);
+    --ok:#4fd1a1;--okbg:#10291f;--bad:#ff7a90;--badbg:#341820;--warn:#f0b955;--warnbg:#33290f;
+    --sh1:0 1px 2px rgba(0,0,0,.4);--sh2:0 1px 2px rgba(0,0,0,.4),0 14px 34px -10px rgba(0,0,0,.6)}
+:root{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.wrap{max-width:860px;margin:0 auto;padding:0 16px}
-.top{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-top:10px;padding-bottom:10px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700}
-.logo{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--acc);color:var(--card);font-weight:700}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{border:0;background:none;color:var(--mut);padding:8px 12px;border-radius:8px;font:inherit;cursor:pointer}
-nav button.on{background:var(--acc2);color:var(--acc);font-weight:600}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(1000px 500px at 85% -120px,var(--bg2),transparent 70%),var(--bg);background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--grad);color:#fff;font-weight:700;box-shadow:0 4px 12px -2px rgba(79,70,229,.45)}
+nav{display:flex;gap:2px;padding:4px;background:var(--acc2);border-radius:999px;overflow-x:auto;max-width:100%}
+nav button{border:0;background:none;color:var(--mut);padding:7px 14px;border-radius:999px;font:inherit;font-size:.92rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:color .2s var(--ease),background .25s var(--ease),box-shadow .25s var(--ease)}
 nav button:hover{color:var(--ink)}
-h1{font-size:1.5rem;margin:20px 0 4px}
-h2{font-size:1.15rem;margin:0 0 8px}
-p.sub{color:var(--mut);margin:0 0 16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:10px;font:inherit;cursor:pointer}
-.btn:hover{border-color:var(--acc)}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
-.btn.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
-.btn.no{background:var(--warnbg);border-color:var(--warn);color:var(--warn);font-weight:600}
-.btn[disabled]{opacity:.5;cursor:not-allowed}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav button.on{background:var(--card);color:var(--acc);font-weight:600;box-shadow:var(--sh1)}
+#acct{margin-left:auto}
+.right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.right #acct{margin-left:0}
+.theme{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;font-size:1.05rem;cursor:pointer;box-shadow:var(--sh1);transition:transform .25s var(--ease),border-color .2s}
+.theme:hover{border-color:var(--acc);transform:rotate(18deg)}
+.theme:active{transform:scale(.92)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 12px 4px 4px;border-radius:999px;font:inherit;font-size:.9rem;font-weight:500;cursor:pointer;transition:border-color .2s,transform .15s var(--ease),box-shadow .2s}
+.chip:hover{border-color:var(--acc);box-shadow:var(--sh1)}
+.chip:active{transform:scale(.97)}
+.av{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--grad);color:#fff;font-size:.8rem;font-weight:700}
+
+/* type */
+h1{font-size:1.75rem;line-height:1.2;letter-spacing:-.025em;margin:28px 0 6px;font-weight:750}
+h1.hero{font-size:2.4rem;margin:2px 0 6px;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:1.08rem;letter-spacing:-.01em;margin:0 0 8px;font-weight:650}
+.eyebrow{margin-top:30px;font-size:.78rem;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+p.sub{color:var(--mut);margin:0 0 18px}
+.muted{color:var(--mut)}.small{font-size:.85rem}
+main{padding-bottom:20px}
+
+/* page entrance */
+#app.enter>*{animation:rise .5s var(--ease) both}
+#app.enter>*:nth-child(2){animation-delay:.04s}#app.enter>*:nth-child(3){animation-delay:.08s}
+#app.enter>*:nth-child(4){animation-delay:.12s}#app.enter>*:nth-child(5){animation-delay:.16s}
+#app.enter>*:nth-child(n+6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* surfaces */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:14px 0;box-shadow:var(--sh1)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:16px 0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--sh1);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.tile:active{transform:translateY(-1px) scale(.99)}
+.tile h2{margin:10px 0 2px}
+.ico{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--acc2);color:var(--acc);font-size:1.15rem}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;border-radius:12px;font:inherit;font-weight:550;cursor:pointer;box-shadow:var(--sh1);transition:transform .15s var(--ease),box-shadow .2s,border-color .2s,background .2s,filter .2s}
+.btn:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:var(--sh2);transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.pri{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 16px -6px rgba(79,70,229,.55)}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.ok{background:var(--okbg);border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok)}
+.btn.no{background:var(--warnbg);border-color:color-mix(in srgb,var(--warn) 45%,transparent);color:var(--warn)}
+.btn.ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--acc)}
+.btn.ghost:hover{background:var(--acc2);box-shadow:none}
+.btn.sm{padding:7px 14px;font-size:.9rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row.sp{justify-content:space-between}
-select{font:inherit;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
-label.chk{display:flex;gap:6px;align-items:center;color:var(--mut)}
-.bar-track{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar-fill{height:100%;background:var(--acc)}
-.area{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
-.area:first-child{border-top:0}
+select,.in{font:inherit;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%;transition:border-color .2s,box-shadow .2s}
+select:focus,.in:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 18%,transparent)}
+.in{width:100%;margin-top:6px}
+.lbl{display:block;font-size:.88rem;font-weight:550;color:var(--mut);margin-bottom:14px}
+label.chk{display:flex;gap:8px;align-items:center;color:var(--mut)}
+input[type=checkbox]{accent-color:var(--acc);width:16px;height:16px}
+
+/* progress */
+.bar-track{height:8px;background:var(--acc2);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:var(--grad);border-radius:99px;transform-origin:left;animation:grow .9s var(--ease) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.area{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.area:first-of-type{border-top:0}
 .area .nm{font-weight:600}
-.area .meta{color:var(--mut);font-size:.88rem}
-.area .bar-track{grid-column:1/-1;margin-top:6px}
-.pill{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:99px;background:var(--acc2);color:var(--acc);margin-right:4px}
-.flash{min-height:230px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px;user-select:none}
-.flash .front{font-size:1.35rem;font-weight:700}
-.flash .back{font-size:1.02rem;text-align:left}
-.flash .hint{color:var(--mut);font-size:.85rem;margin-top:14px}
-.q{font-size:1.06rem;margin:6px 0 12px}
-.opt{display:flex;gap:10px;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.opt:hover{border-color:var(--acc)}
-.opt .k{flex:0 0 24px;height:24px;border-radius:99px;border:1px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:var(--mut)}
-.opt.sel{border-color:var(--acc);background:var(--acc2)}
-.opt.sel .k{background:var(--acc);color:var(--card);border-color:var(--acc)}
-.opt.right{border-color:var(--ok);background:var(--okbg)}
-.opt.wrong{border-color:var(--bad);background:var(--badbg)}
-.opt[disabled]{cursor:default}
-.part{margin:14px 0 4px;font-weight:600}
-.fb{margin-top:12px;padding:12px;border-radius:12px;background:var(--acc2)}
+.area .meta{color:var(--mut);font-size:.86rem}
+.area .bar-track{grid-column:1/-1;margin-top:8px}
+.pill{display:inline-block;font-size:.76rem;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--acc2);color:var(--acc)}
+
+/* flashcards */
+.scene{perspective:1400px;margin:14px 0 16px}
+.flipper{display:grid;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .6s var(--ease);user-select:none;border-radius:22px}
+.flipper.flipped{transform:rotateY(180deg)}
+.flipper:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.face{grid-area:1/1;min-height:270px;display:flex;flex-direction:column;justify-content:center;padding:30px;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);box-shadow:var(--sh2)}
+.face.front{background:var(--card);text-align:center;align-items:center}
+.face.back{background:linear-gradient(160deg,var(--card),var(--acc2));transform:rotateY(180deg);text-align:left}
+.ftitle{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.fbody{font-size:1.05rem;line-height:1.65}
+.hint{color:var(--mut);font-size:.82rem;margin-top:18px}
+
+/* questions */
+.q{font-size:1.1rem;font-weight:600;letter-spacing:-.01em;margin:4px 0 14px;line-height:1.5}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;margin:9px 0;padding:13px 15px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:transform .15s var(--ease),border-color .2s,background .2s,box-shadow .2s}
+.opt:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));transform:translateX(3px)}
+.opt:active{transform:scale(.99)}
+.opt .k{flex:0 0 26px;height:26px;border-radius:9px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:650;color:var(--mut);transition:all .2s}
+.opt.sel{border-color:var(--acc);background:var(--acc2);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 14%,transparent)}
+.opt.sel .k{background:var(--acc);color:var(--accink);border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt[disabled]{cursor:default;transform:none}
+.part{margin:18px 0 4px;font-weight:650}
+.stem{padding:14px 16px;border-left:4px solid var(--acc);background:var(--acc2);border-radius:12px;margin-bottom:12px}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--acc2);animation:rise .4s var(--ease) both}
 .fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}
-.score{font-size:2.2rem;font-weight:800}
-.timer{font-variant-numeric:tabular-nums;font-weight:700}
-.timer.low{color:var(--bad)}
-.rev{border-top:1px solid var(--line);padding:12px 0}
-.tag{font-size:.78rem;padding:2px 8px;border-radius:99px}
+.score{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;padding:4px 12px;border-radius:99px;background:var(--acc2);color:var(--acc)}
+.timer.low{background:var(--badbg);color:var(--bad)}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.tag{display:inline-block;font-size:.76rem;font-weight:650;padding:3px 10px;border-radius:99px}
 .tag.g{background:var(--okbg);color:var(--ok)}.tag.r{background:var(--badbg);color:var(--bad)}
-.muted{color:var(--mut)}
-.foot{color:var(--mut);font-size:.82rem;padding-top:20px;padding-bottom:40px}
-.stem{padding:10px 12px;border-left:3px solid var(--acc);background:var(--acc2);border-radius:6px;margin-bottom:10px}
+
+.foot{color:var(--mut);font-size:.8rem;padding-top:22px;padding-bottom:48px}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width:560px){h1.hero{font-size:2rem}.face{padding:22px;min-height:240px}.ftitle{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
-    <div class="brand"><span class="logo">§</span><span>ACA Business Law</span></div>
+    <div class="brand"><span class="logo">§</span><span>ACA Revision</span></div>
     <nav id="nav" aria-label="Sections">
       <button data-tab="home">Home</button>
       <button data-tab="cards">Flashcards</button>
       <button data-tab="quiz">Topic quiz</button>
       <button data-tab="exam">Exam practice</button>
     </nav>
-    <div id="acct" style="margin-left:auto"></div>
+    <div class="right"><button class="theme" id="theme" aria-label="Switch between light and dark mode" title="Light / dark"></button><div id="acct"></div></div>
   </div>
 </header>
 <main class="wrap" id="app" aria-live="polite"></main>
@@ -390,6 +467,14 @@ const QS = [
   var app = document.getElementById("app");
   var nav = document.getElementById("nav");
   var LETTERS = "ABCDEFGH";
+  var animateNext = false;
+  (function () {
+    var setter = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML").set;
+    Object.defineProperty(app, "innerHTML", { configurable: true, set: function (v) {
+      setter.call(app, v);
+      if (animateNext) { app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter"); animateNext = false; }
+    } });
+  })();
 
   // ---------- progress (localStorage, optional) ----------
   var prog = { cards: {}, qs: {}, exams: [], ts: {}, resetAt: 0 };
@@ -423,50 +508,91 @@ const QS = [
 
   // ---------- optional cloud sync (Supabase) ----------
   var CFG = window.ACA_CONFIG || {};
-  var sb = null, user = null, syncMsg = "", pushTimer = null;
+  var sb = null, user = null, pushTimer = null, pulling = false, retries = 0, syncOK = "", syncErr = "";
   try { if (CFG.url && CFG.key && window.supabase) sb = window.supabase.createClient(CFG.url, CFG.key); } catch (e) { sb = null; }
   function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} }
   function save() { saveLocal(); if (sb && user) { clearTimeout(pushTimer); pushTimer = setTimeout(push, 1500); } }
   function push() {
     if (!sb || !user) return;
-    syncMsg = "Saving...";
     sb.from("progress").upsert({ user_id: user.id, data: prog, updated_at: new Date().toISOString() }).then(function (r) {
-      syncMsg = r.error ? "Sync failed (will retry on next change)" : "Synced"; acct();
+      if (r.error) {
+        syncErr = r.error.message || "unknown error"; try { console.warn("Sync problem:", r.error); } catch (e) {}
+        if (retries < 4) { retries++; clearTimeout(pushTimer); pushTimer = setTimeout(push, 6000 * retries); }
+      } else { syncErr = ""; syncOK = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); retries = 0; }
     });
   }
   function pull() {
-    if (!sb || !user) return;
-    syncMsg = "Syncing...";
+    if (!sb || !user || pulling) return;
+    pulling = true;
     sb.from("progress").select("data").eq("user_id", user.id).maybeSingle().then(function (r) {
-      if (r.error) { syncMsg = "Sync failed"; acct(); return; }
+      pulling = false;
+      if (r.error) { syncErr = r.error.message || "unknown error"; try { console.warn("Sync problem:", r.error); } catch (e) {} return; }
+      syncErr = "";
       if (r.data && r.data.data) prog = merge(prog, r.data.data);
-      saveLocal(); push(); render();
+      saveLocal(); push(); if (S.tab !== "acct") render();
     });
   }
+  function displayName() { var m = user && user.user_metadata; return (m && m.name) ? String(m.name).trim() : ""; }
   function acct() {
     var el = document.getElementById("acct"); if (!el) return;
     if (!sb) { el.innerHTML = ""; return; }
-    if (user) { el.innerHTML = "<span class='muted'>" + esc(user.email || "") + " &middot; " + esc(syncMsg || "Synced") + "</span> <button class='btn' id='so'>Sign out</button>"; document.getElementById("so").onclick = function () { sb.auth.signOut(); }; }
-    else { el.innerHTML = "<button class='btn' id='si'>Sign in to sync</button>"; document.getElementById("si").onclick = function () { setTab("acct"); }; }
+    if (user) {
+      var n = displayName();
+      el.innerHTML = "<button class='chip' id='me' title='Your account'><span class='av'>" + esc((n || "?").charAt(0).toUpperCase()) + "</span><span>" + (n ? esc(n) : "Add your name") + "</span></button>";
+      document.getElementById("me").onclick = function () { setTab("acct"); };
+    } else {
+      el.innerHTML = "<button class='btn pri sm' id='si'>Sign in</button>";
+      document.getElementById("si").onclick = function () { setTab("acct"); };
+    }
   }
   if (sb) {
-    sb.auth.getSession().then(function (r) { user = r.data && r.data.session ? r.data.session.user : null; acct(); if (user) pull(); });
-    sb.auth.onAuthStateChange(function (ev, sess) { var u = sess ? sess.user : null; var changed = (u && u.id) !== (user && user.id); user = u; acct(); if (changed && user) { pull(); if (S.tab === "acct") setTab("home"); } });
-    document.addEventListener("visibilitychange", function () { if (!document.hidden && user) pull(); });
+    sb.auth.getSession().then(function (r) { user = r.data && r.data.session ? r.data.session.user : null; acct(); if (user) setTimeout(pull, 0); });
+    sb.auth.onAuthStateChange(function (ev, sess) {
+      var u = sess ? sess.user : null, changed = (u && u.id) !== (user && user.id);
+      user = u;
+      setTimeout(function () { acct(); if (changed && user) { pull(); if (S.tab === "acct") setTab("home"); } else if (S.tab === "acct") acctView(); }, 0);
+    });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && user) setTimeout(pull, 0); });
   }
   function acctView() {
-    var h = "<h1>Sign in to sync</h1><p class='sub'>Your known/still-learning marks and mock results will follow you to any device you sign in on.</p>" +
-      "<div class='card'><label>Email<br><input id='em' type='email' autocomplete='email' style='width:100%;padding:10px;margin:4px 0 10px;font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)'></label>" +
-      "<label>Password (at least 6 characters)<br><input id='pw' type='password' autocomplete='current-password' style='width:100%;padding:10px;margin:4px 0 12px;font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)'></label>" +
-      "<div class='row'><button class='btn pri' id='lg'>Sign in</button><button class='btn' id='su'>Create account</button></div><p class='muted' id='am'></p></div>";
+    var inp = "class='in'";
+    var h;
+    if (user) {
+      h = "<h1>Your account</h1><p class='sub'>Your progress is saved to your account and follows you to any device you sign in on.</p>" +
+        "<div class='card'><label class='lbl'>Your name<input id='nm' " + inp + " value='" + esc(displayName()).replace(/'/g, "&#39;") + "' autocomplete='given-name'></label>" +
+        "<div class='row'><button class='btn pri' id='sn'>Save name</button><button class='btn' id='out'>Sign out</button></div><p class='muted' id='am'></p>" +
+        "<p class='muted small'>" + (syncErr ? "Sync problem: " + esc(syncErr) : (syncOK ? "Last synced at " + syncOK : "Not synced yet")) + "</p></div>";
+      app.innerHTML = h;
+      var say0 = function (m) { document.getElementById("am").textContent = m; };
+      document.getElementById("sn").onclick = function () {
+        var v = document.getElementById("nm").value.trim(); if (!v) { say0("Please enter a name."); return; }
+        say0("Saving..."); sb.auth.updateUser({ data: { name: v } }).then(function (r) { if (r.error) say0(r.error.message); else { if (r.data && r.data.user) user = r.data.user; acct(); say0("Saved."); } });
+      };
+      document.getElementById("out").onclick = function () { sb.auth.signOut().then(function () { user = null; acct(); setTab("home"); }); };
+      return;
+    }
+    var up = S.authMode === "up";
+    h = "<h1>" + (up ? "Create your account" : "Welcome back") + "</h1><p class='sub'>" + (up ? "Save your progress and pick it up on any device." : "Sign in to load your saved progress.") + "</p>" +
+      "<div class='card'>" + (up ? "<label class='lbl'>Your name<input id='nm' " + inp + " autocomplete='given-name'></label>" : "") +
+      "<label class='lbl'>Email<input id='em' type='email' " + inp + " autocomplete='email'></label>" +
+      "<label class='lbl'>Password<input id='pw' type='password' " + inp + " autocomplete='" + (up ? "new-password" : "current-password") + "' placeholder='At least 6 characters'></label>" +
+      "<div class='row'><button class='btn pri' id='go'>" + (up ? "Create account" : "Sign in") + "</button><button class='btn ghost' id='tg'>" + (up ? "I already have an account" : "Create an account") + "</button></div><p class='muted' id='am'></p></div>";
     app.innerHTML = h;
     var say = function (m) { document.getElementById("am").textContent = m; };
-    var creds = function () { return { email: document.getElementById("em").value.trim(), password: document.getElementById("pw").value }; };
-    document.getElementById("lg").onclick = function () { say("Signing in..."); sb.auth.signInWithPassword(creds()).then(function (r) { if (r.error) say(r.error.message); }); };
-    document.getElementById("su").onclick = function () { say("Creating account..."); sb.auth.signUp(creds()).then(function (r) { if (r.error) say(r.error.message); else if (!r.data.session) say("Account created. Check your email to confirm, then sign in."); }); };
+    document.getElementById("tg").onclick = function () { S.authMode = up ? "in" : "up"; acctView(); };
+    document.getElementById("go").onclick = function () {
+      var email = document.getElementById("em").value.trim(), password = document.getElementById("pw").value;
+      if (!email || !password) { say("Please enter your email and password."); return; }
+      if (up) {
+        var name = document.getElementById("nm").value.trim(); if (!name) { say("Please enter your name."); return; }
+        say("Creating account..."); sb.auth.signUp({ email: email, password: password, options: { data: { name: name } } }).then(function (r) {
+          if (r.error) say(r.error.message); else if (!r.data.session) say("Account created. Check your email for a confirmation link, then come back and sign in.");
+        });
+      } else { say("Signing in..."); sb.auth.signInWithPassword({ email: email, password: password }).then(function (r) { if (r.error) say(r.error.message); }); }
+    };
   }
 
-  var S = { tab: "home", cards: null, quiz: null, exam: null, cardArea: "0", cardUnk: false, quizArea: "0", quizAvail: "all", examLen: 20 };
+  var S = { tab: "home", authMode: "in", cards: null, quiz: null, exam: null, cardArea: "0", cardUnk: false, quizArea: "0", quizAvail: "all", examLen: 20 };
   var timer = null;
 
   // ---------- utils ----------
@@ -495,7 +621,7 @@ const QS = [
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
   // ---------- tabs ----------
-  function setTab(t) { stopTimer(); S.tab = t; render(); window.scrollTo(0, 0); }
+  function setTab(t) { stopTimer(); S.tab = t; animateNext = true; render(); window.scrollTo(0, 0); }
   nav.addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (b) setTab(b.getAttribute("data-tab")); });
   function markNav() { Array.prototype.forEach.call(nav.children, function (b) { b.classList.toggle("on", b.getAttribute("data-tab") === S.tab); }); }
 
@@ -518,11 +644,11 @@ const QS = [
     return { cards: c.length, known: known, qs: qs.length, right: right, pct: Math.round(100 * (known + right) / Math.max(1, c.length + qs.length)) };
   }
   function home() {
-    var h = "<h1>ICAEW ACA Certificate: Business Law</h1><p class='sub'>1.5 hours, 50 two-mark questions (multiple choice, multi-part and multiple response). Pass mark 55%.</p>";
+    var h = "<div class='eyebrow'>ICAEW ACA &middot; Certificate Level</div><h1 class='hero'>Business Law</h1><p class='sub'>1.5 hours, 50 two-mark questions (multiple choice, multi-part and multiple response). Pass mark 55%.</p>";
     h += "<div class='grid'>" +
-      "<button class='card btn' data-go='cards'><h2>Flashcards</h2><span class='muted'>" + CARDS.length + " definitions and rules</span></button>" +
-      "<button class='card btn' data-go='quiz'><h2>Topic quiz</h2><span class='muted'>" + QS.filter(function (q) { return q.l === "t"; }).length + " easier, topic-based questions</span></button>" +
-      "<button class='card btn' data-go='exam'><h2>Exam practice</h2><span class='muted'>" + QS.filter(function (q) { return q.l === "e"; }).length + " exam-style questions, timed mock</span></button></div>";
+      "<button class='tile' data-go='cards'><span class='ico'>&#9638;</span><h2>Flashcards</h2><span class='muted'>" + CARDS.length + " definitions and rules</span></button>" +
+      "<button class='tile' data-go='quiz'><span class='ico'>&#9998;</span><h2>Topic quiz</h2><span class='muted'>" + QS.filter(function (q) { return q.l === "t"; }).length + " easier, topic-based questions</span></button>" +
+      "<button class='tile' data-go='exam'><span class='ico'>&#9201;</span><h2>Exam practice</h2><span class='muted'>" + QS.filter(function (q) { return q.l === "e"; }).length + " exam-style questions, timed mock</span></button></div>";
     h += "<div class='card'><h2>Syllabus areas and progress</h2>";
     AREAS.forEach(function (a) {
       var s = areaStats(a.id);
@@ -556,42 +682,45 @@ const QS = [
   function cards(reshuffle) {
     if (!S.cards || reshuffle) S.cards = { deck: shuffle(buildDeck()), i: 0, flip: false };
     var d = S.cards;
-    var h = "<h1>Flashcards</h1><div class='row'>" + areaSelect("ca", S.cardArea, true) +
+    var h = "<h1>Flashcards</h1><p class='sub'>Flip each card, then mark how well you know it.</p><div class='row'>" + areaSelect("ca", S.cardArea, true) +
       "<label class='chk'><input type='checkbox' id='cu'" + (S.cardUnk ? " checked" : "") + "> Hide cards I know</label>" +
       "<button class='btn' id='csh'>Shuffle</button></div>";
     if (!d.deck.length) { h += "<div class='card'><h2>Nothing to show</h2><p class='muted'>Every card in this selection is marked as known. Untick the filter or choose another area.</p></div>"; app.innerHTML = h; bindCardFilters(); return; }
     if (d.i >= d.deck.length) d.i = 0;
     var ci = d.deck[d.i], c = CARDS[ci];
     var known = prog.cards["c" + ci] === 1;
-    h += "<div class='row sp' style='margin-top:12px'><span class='muted'>Card " + (d.i + 1) + " of " + d.deck.length + "</span><span class='pill'>" + esc(areaName(c[0])) + "</span></div>";
-    h += "<div class='card flash' id='fc' tabindex='0' role='button' aria-label='Flip card'>" +
-      (d.flip ? "<div class='back'>" + esc(c[2]) + "</div>" : "<div class='front'>" + esc(c[1]) + "</div><div class='hint'>Tap to reveal the answer</div>") + "</div>";
+    h += "<div class='row sp' style='margin-top:18px'><span class='muted'>Card " + (d.i + 1) + " of " + d.deck.length + (known ? " &middot; known" : "") + "</span><span class='pill'>" + esc(areaName(c[0])) + "</span></div>";
+    h += "<div class='scene'><div class='flipper" + (d.flip ? " flipped" : "") + "' id='fc' tabindex='0' role='button' aria-label='Flip card'>" +
+      "<div class='face front'><div class='ftitle'>" + esc(c[1]) + "</div><div class='hint'>Tap to reveal</div></div>" +
+      "<div class='face back'><div class='fbody'>" + esc(c[2]) + "</div></div></div></div>";
     h += "<div class='row sp'><button class='btn' id='prev'>Previous</button>" +
       "<span class='row'><button class='btn no' id='lrn'>Still learning</button><button class='btn ok' id='got'>I know this</button></span>" +
       "<button class='btn' id='next'>Next</button></div>";
-    if (known) h += "<p class='muted'>You marked this card as known.</p>";
-    h += "<p class='muted'>Tip: press space to flip, arrow keys to move.</p>";
+    h += "<p class='muted small'>Tip: press space to flip, arrow keys to move.</p>";
     app.innerHTML = h;
     bindCardFilters();
-    var flip = function () { d.flip = !d.flip; cards(); };
-    document.getElementById("fc").onclick = flip;
-    document.getElementById("prev").onclick = function () { d.i = (d.i - 1 + d.deck.length) % d.deck.length; d.flip = false; cards(); };
-    document.getElementById("next").onclick = function () { d.i = (d.i + 1) % d.deck.length; d.flip = false; cards(); };
-    document.getElementById("got").onclick = function () { prog.cards["c" + ci] = 1; touch("c" + ci); save(); d.i = (d.i + 1) % d.deck.length; d.flip = false; cards(); };
-    document.getElementById("lrn").onclick = function () { prog.cards["c" + ci] = 0; touch("c" + ci); save(); d.i = (d.i + 1) % d.deck.length; d.flip = false; cards(); };
+    var fc = document.getElementById("fc");
+    var flip = function () { d.flip = !d.flip; fc.classList.toggle("flipped", d.flip); };
+    fc.onclick = flip;
+    var go = function (n) { d.i = (d.i + n + d.deck.length) % d.deck.length; d.flip = false; animateNext = true; cards(); };
+    document.getElementById("prev").onclick = function () { go(-1); };
+    document.getElementById("next").onclick = function () { go(1); };
+    document.getElementById("got").onclick = function () { prog.cards["c" + ci] = 1; touch("c" + ci); save(); go(1); };
+    document.getElementById("lrn").onclick = function () { prog.cards["c" + ci] = 0; touch("c" + ci); save(); go(1); };
   }
   function bindCardFilters() {
-    document.getElementById("ca").onchange = function (e) { S.cardArea = e.target.value; cards(true); };
-    document.getElementById("cu").onchange = function (e) { S.cardUnk = e.target.checked; cards(true); };
-    document.getElementById("csh").onclick = function () { cards(true); };
+    document.getElementById("ca").onchange = function (e) { S.cardArea = e.target.value; animateNext = true; cards(true); };
+    document.getElementById("cu").onchange = function (e) { S.cardUnk = e.target.checked; animateNext = true; cards(true); };
+    document.getElementById("csh").onclick = function () { animateNext = true; cards(true); };
   }
   document.addEventListener("keydown", function (e) {
     if (S.tab !== "cards" || !S.cards || !S.cards.deck.length) return;
     var t = e.target.tagName;
     if (t === "SELECT" || t === "INPUT") return;
-    if (e.key === " " || e.key === "Enter") { e.preventDefault(); S.cards.flip = !S.cards.flip; cards(); }
-    else if (e.key === "ArrowRight") { S.cards.i = (S.cards.i + 1) % S.cards.deck.length; S.cards.flip = false; cards(); }
-    else if (e.key === "ArrowLeft") { S.cards.i = (S.cards.i - 1 + S.cards.deck.length) % S.cards.deck.length; S.cards.flip = false; cards(); }
+    var d = S.cards;
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); var fc = document.getElementById("fc"); if (fc) { d.flip = !d.flip; fc.classList.toggle("flipped", d.flip); } }
+    else if (e.key === "ArrowRight") { d.i = (d.i + 1) % d.deck.length; d.flip = false; animateNext = true; cards(); }
+    else if (e.key === "ArrowLeft") { d.i = (d.i - 1 + d.deck.length) % d.deck.length; d.flip = false; animateNext = true; cards(); }
   });
 
   // ---------- question rendering (shared by quiz and exam) ----------
@@ -647,7 +776,7 @@ const QS = [
         var list = shuffle(pickQuiz());
         if (!list.length) return;
         S.quiz = { list: list, i: 0, ans: {}, checked: false, right: 0, done: false, wrong: [] };
-        quizView();
+        animateNext = true; quizView();
       };
       return;
     }
@@ -669,7 +798,7 @@ const QS = [
       var kb = document.getElementById("qk");
       if (kb) kb.onclick = function () { z.checked = true; var ok = isCorrect(q, z.ans[qi]); if (ok) z.right++; else z.wrong.push(qi); record(qi, q, z.ans[qi]); save(); quizView(); };
     } else {
-      document.getElementById("qn").onclick = function () { z.checked = false; z.i++; if (z.i >= z.list.length) z.done = true; quizView(); };
+      document.getElementById("qn").onclick = function () { z.checked = false; z.i++; if (z.i >= z.list.length) z.done = true; animateNext = true; quizView(); };
     }
     document.getElementById("qx").onclick = function () { z.done = true; quizView(); };
   }
@@ -692,7 +821,7 @@ const QS = [
     }
     h += "<div class='row'><button class='btn pri' id='qa2'>New quiz</button>" + (z.wrong.length ? "<button class='btn' id='qr'>Retry wrong answers</button>" : "") + "</div>";
     app.innerHTML = h;
-    document.getElementById("qa2").onclick = function () { S.quiz = null; quizView(); };
+    document.getElementById("qa2").onclick = function () { S.quiz = null; animateNext = true; quizView(); };
     var r = document.getElementById("qr");
     if (r) r.onclick = function () { S.quiz = { list: shuffle(z.wrong), i: 0, ans: {}, checked: false, right: 0, done: false, wrong: [] }; quizView(); };
   }
@@ -715,7 +844,7 @@ const QS = [
         var list = shuffle(pool).slice(0, n);
         var timed = document.getElementById("et").checked;
         S.exam = { list: list, i: 0, ans: {}, done: false, timed: timed, left: timed ? Math.round(list.length * 108) : 0 };
-        examView();
+        animateNext = true; examView();
         if (timed) { timer = setInterval(tick, 1000); }
       };
       return;
@@ -731,8 +860,8 @@ const QS = [
     Array.prototype.forEach.call(app.querySelectorAll(".opt"), function (el) {
       el.onclick = function () { x.ans[qi] = applyClick(q, x.ans[qi], el); examView(); };
     });
-    document.getElementById("ep").onclick = function () { x.i--; examView(); };
-    var en = document.getElementById("en"); if (en) en.onclick = function () { x.i++; examView(); };
+    document.getElementById("ep").onclick = function () { x.i--; animateNext = true; examView(); };
+    var en = document.getElementById("en"); if (en) en.onclick = function () { x.i++; animateNext = true; examView(); };
     var ef = document.getElementById("ef"); if (ef) ef.onclick = function () { finishExam(); };
   }
   function fmt(s) { var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
@@ -748,7 +877,7 @@ const QS = [
     x.list.forEach(function (i) { var ok = isCorrect(QS[i], x.ans[i]); if (ok) right++; record(i, QS[i], x.ans[i]); });
     var pct = Math.round(100 * right / x.list.length);
     prog.exams.push({ date: new Date().toLocaleDateString("en-GB"), n: x.list.length, pct: pct, t: Date.now() });
-    save(); x.right = right; x.pct = pct; examView();
+    save(); x.right = right; x.pct = pct; animateNext = true; examView();
   }
   function examResult() {
     var x = S.exam, pass = x.pct >= 55;
@@ -766,7 +895,7 @@ const QS = [
     });
     h += "</div><button class='btn pri' id='en2'>New mock</button>";
     app.innerHTML = h;
-    document.getElementById("en2").onclick = function () { S.exam = null; examView(); };
+    document.getElementById("en2").onclick = function () { S.exam = null; animateNext = true; examView(); };
   }
 
   // ---------- shuffle answer positions on each load ----------
@@ -780,6 +909,16 @@ const QS = [
     if (q.t === "p") q.parts.forEach(function (p) { var r = shuffleOpts(p.o, p.c); p.o = r.o; p.c = r.c; });
     else { var r = shuffleOpts(q.o, q.c); q.o = r.o; q.c = r.c; }
   });
+
+  // ---------- light / dark toggle ----------
+  (function () {
+    var btn = document.getElementById("theme"), root = document.documentElement;
+    var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : { matches: false };
+    function eff() { var t = root.getAttribute("data-theme"); return t || (mq.matches ? "dark" : "light"); }
+    function paintBtn() { btn.innerHTML = eff() === "dark" ? "&#9728;" : "&#9790;"; }
+    btn.onclick = function () { var n = eff() === "dark" ? "light" : "dark"; root.setAttribute("data-theme", n); try { localStorage.setItem("aca-theme", n); } catch (e) {} paintBtn(); };
+    paintBtn();
+  })();
 
   // ---------- boot ----------
   function start(d) { if (d && d.tab) S.tab = d.tab; render(); }
