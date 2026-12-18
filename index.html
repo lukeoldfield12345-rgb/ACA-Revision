@@ -2135,8 +2135,7 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
       else h += "<p>You get " + DN + " prompts and " + DSECS + " seconds each. Every point is 10 metres of depth, and you only get one daily dive. It resets at midnight.</p><div class='row'><button class='btn pri' id='dd'>" + (resume ? "Continue daily descent" : "Begin daily descent") + "</button><button class='btn' id='dr'>Practice dive</button></div><p class='muted' style='margin:12px 0 0'>Practice dives never touch your daily score.</p>";
       h += "<p class='muted' style='margin:12px 0 0'>" + (st.best ? "Best daily score: <b>" + st.best + "</b>. " : "") + (st.pbest ? "Best practice score: <b>" + st.pbest + "</b>." : "") + "</p></div>";
       h += "<div class='card dhero'><div class='dpx'>The depths</div><div class='dleg big'>"; DTIERS.forEach(function (t) { h += "<div class='dl'><i style='background:" + t[2] + "'></i><b>" + t[0] + "</b> " + t[1] + "</div>"; }); h += "</div>" +
-        "<p class='muted'>Name something that fits the prompt. Rarer answers sink deeper and score more. The best possible is 700 points and 7,000 m, and each prompt has exactly one top answer. It covers accounting in general, not just the Business Law exam.</p>" +
-        "<p class='muted'>My answer lists are fixed and I placed each answer in a tier by how well known I think it is, so the tiers are my own judgement, not data from other players.</p></div>";
+        "<p class='muted'>Name something that fits the prompt. Rarer answers sink deeper and score more. The best possible is 700 points and 7,000 m, and each prompt has exactly one top answer. It covers accounting, with some business law mixed in.</p></div>";
       app.innerHTML = h; dsea(0, false);
       var b1 = document.getElementById("dd"); if (b1) b1.onclick = function () { dstart(true); };
       var b2 = document.getElementById("dr"); if (b2) b2.onclick = function () { dstart(false); };
