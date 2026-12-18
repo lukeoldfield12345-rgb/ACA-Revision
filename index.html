@@ -316,6 +316,25 @@ body.indive main .dans b,body.indive main .drow b{font-size:.68rem}
 body.indive main .dscore{font-size:2.2rem}
 body.indive main .hero.dpix{font-size:clamp(1.3rem,6vw,2.3rem)}
 body.indive #theme{display:none}
+#smute{position:fixed;left:12px;bottom:12px;z-index:70;font:.55rem "Press Start 2P",ui-monospace,monospace;color:#8fe0ff;background:#06142f;border:2px solid #5fd0f5;border-radius:4px;padding:9px 10px;cursor:pointer;opacity:.85}
+#smute:hover{opacity:1}
+#dsink::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,8,26,.55) 100%)}
+/* Polish pass */
+body{letter-spacing:-.005em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1{letter-spacing:-.03em}
+.card{border-radius:22px;box-shadow:0 1px 2px rgba(20,40,90,.05),0 10px 30px -12px rgba(30,64,140,.22);border:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.tile{border-radius:20px;transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .2s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 18px 40px -16px rgba(30,64,140,.35);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.btn.pri{background:linear-gradient(135deg,#2f6df0,#1d4fd8);border:0;color:#fff;box-shadow:0 8px 20px -8px rgba(37,99,235,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.pri:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.99)}
+nav{backdrop-filter:blur(14px) saturate(1.4)}
+.opt{border-radius:16px}
+.opt:hover{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+::selection{background:color-mix(in srgb,var(--acc) 28%,transparent)}
+html{scrollbar-width:thin}
+body.indive .btn.pri{background:#f5c518;color:#06142f;border:3px solid #06142f;box-shadow:0 4px 0 #06142f}
+body:has(#dsink) .foot{visibility:hidden}
 
 </style>
 </head>
@@ -2088,7 +2107,7 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
     frame();
   }
   function dsinkOff() { var l = document.getElementById("dsink"); if (l) l.remove(); }
-  function dseaOff() { dsinkOff(); seaAnim++; var cv = document.getElementById("seafull"); if (cv) cv.remove(); document.body.classList.remove("indive"); }
+  function dseaOff() { dsinkOff(); seaAnim++; var cv = document.getElementById("seafull"); if (cv) cv.remove(); document.body.classList.remove("indive"); dmute(); }
   function dseed(str) { var h = 1779033703 ^ str.length; for (var i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); } return function () { h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909); return ((h ^= h >>> 16) >>> 0) / 4294967296; }; }
   function dpick(daily) {
     var idx = DIVE.map(function (_, i) { return i; });
@@ -2108,7 +2127,7 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
     var D = S.dive, p = DIVE[D.set[D.i]], sc = mi >= 0 ? p.a[mi][0] : 0;
     D.res.push({ pi: D.set[D.i], pt: p.p, an: mi >= 0 ? p.a[mi][1] : "", ans: ans || "", mi: mi, sc: sc });
     if (D.daily) { var o = dload(); o.daily = { date: dayKey(), score: dtot(), res: D.res, done: false }; dsave(o); }
-    D.phase = mi >= 0 ? "sink" : "reveal"; stopTimer(); touch("dive"); save(); diveView();
+    if (mi < 0) SFX.miss(); D.phase = mi >= 0 ? "sink" : "reveal"; stopTimer(); touch("dive"); save(); diveView();
   }
   function dadvance() {
     var D = S.dive, last = D.i >= DN - 1; stopTimer();
@@ -2122,10 +2141,42 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
   }
   function dcol(sc) { for (var i = 0; i < DTIERS.length; i++) if (DTIERS[i][0] === sc) return DTIERS[i][2]; return "#888"; }
   function dflash() { var f = document.createElement("div"); f.className = "gflash"; document.body.appendChild(f); setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 1800); }
+
+  var SFX = (function () {
+    var ac = null, muted = false, nb = null;
+    try { muted = localStorage.getItem("aca-mute") === "1"; } catch (e) {}
+    function ctx() { if (muted) return null; if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } } if (ac.state === "suspended") { try { ac.resume(); } catch (e) {} } return ac; }
+    function tone(f, t0, d, type, vol, f2) { var a = ctx(); if (!a) return; try { var o = a.createOscillator(), g = a.createGain(), t = a.currentTime + t0; o.type = type || "square"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.03); } catch (e) {} }
+    function noise(d, vol, f1, f2) { var a = ctx(); if (!a) return; try { if (!nb) { nb = a.createBuffer(1, a.sampleRate, a.sampleRate); var ch = nb.getChannelData(0); for (var i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1; } var s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime; s.buffer = nb; s.loop = true; fl.type = "lowpass"; fl.frequency.setValueAtTime(f1, t); fl.frequency.exponentialRampToValueAtTime(f2, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.08, d / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + d); s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(t); s.stop(t + d + 0.05); } catch (e) {} }
+    return {
+      isMuted: function () { return muted; },
+      toggle: function () { muted = !muted; try { localStorage.setItem("aca-mute", muted ? "1" : "0"); } catch (e) {} if (!muted) tone(660, 0, 0.1, "square", 0.05); return muted; },
+      tick: function () { tone(880, 0, 0.06, "square", 0.04); },
+      low: function () { tone(520, 0, 0.05, "square", 0.05); },
+      go: function () { tone(520, 0, 0.1, "square", 0.05); tone(780, 0.09, 0.18, "square", 0.05, 1170); },
+      bad: function () { tone(170, 0, 0.16, "square", 0.06, 110); tone(130, 0.12, 0.18, "square", 0.06, 90); },
+      ask: function () { tone(520, 0, 0.08, "triangle", 0.07); tone(700, 0.08, 0.12, "triangle", 0.07); },
+      miss: function () { tone(330, 0, 0.14, "square", 0.05, 250); tone(220, 0.14, 0.26, "square", 0.05, 150); },
+      splash: function (ms) { noise(0.45, 0.22, 2600, 500); setTimeout(function () { noise(Math.max(0.8, ms / 1000), 0.05, 900, 140); }, 150); },
+      pass: function (k) { tone(392 * Math.pow(1.122, k), 0, 0.09, "sine", 0.05); },
+      land: function (sc) {
+        tone(130, 0, 0.3, "sine", 0.2, 55);
+        var n = sc >= 100 ? [523, 659, 784, 1047, 1319] : sc >= 85 ? [523, 659, 784, 1047] : sc >= 60 ? [523, 659, 784] : sc >= 30 ? [523, 659] : [523];
+        n.forEach(function (f, i) { tone(f, 0.12 + i * 0.09, 0.28, "triangle", 0.07); });
+        if (sc >= 100) { tone(1568, 0.6, 0.6, "triangle", 0.07); tone(2093, 0.7, 0.7, "sine", 0.05); }
+      }
+    };
+  })();
+  function dmute() {
+    var b = document.getElementById("smute");
+    if (!document.body.classList.contains("indive")) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement("button"); b.id = "smute"; b.type = "button"; b.onclick = function (e) { e.stopPropagation(); SFX.toggle(); dmute(); }; document.body.appendChild(b); }
+    b.textContent = SFX.isMuted() ? "Sound: off" : "Sound: on";
+  }
   function dhud(D) { return "<div class='row sp dhud'><span class='pill'>Prompt " + (D.i + 1) + " of " + DN + "</span><span class='pill'>" + dtot() + " pts &middot; " + dm(dtot()) + "</span></div>"; }
   function diveView() {
     var D = S.dive, st = dload(), h;
-    document.body.classList.add("indive");
+    document.body.classList.add("indive"); dmute();
     if (!D || D.phase !== "sink") dsinkOff();
     if (!D) {
       var td = dtoday(st), doneToday = td && td.done, resume = td && !td.done && td.res && td.res.length;
@@ -2152,7 +2203,7 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
       app.innerHTML = h; dsea(0, false); stopTimer();
       timer = setInterval(function () {
         D.pre--; var el = document.getElementById("dpre");
-        if (D.pre <= 0) { D.phase = "play"; D.left = DSECS; diveView(); } else if (el) el.textContent = D.pre;
+        if (D.pre <= 0) { SFX.go(); D.phase = "play"; D.left = DSECS; diveView(); } else { SFX.tick(); if (el) el.textContent = D.pre; }
       }, 1000);
       return;
     }
@@ -2166,7 +2217,7 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
       var inp = document.getElementById("dans"), msg = document.getElementById("dmsg"), sug = null, done = false;
       try { inp.focus(); } catch (e) {}
       function fin(mi, txt) { if (done) return; done = true; dfinish(mi, txt); }
-      function shake() { inp.classList.remove("dshake"); void inp.offsetWidth; inp.classList.add("dshake"); }
+      function shake() { SFX.bad(); inp.classList.remove("dshake"); void inp.offsetWidth; inp.classList.add("dshake"); }
       function submit() {
         if (done) return;
         if (sug !== null) { fin(sug, inp.value); return; }
@@ -2174,7 +2225,7 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
         var m = dmatch(p, v);
         if (m.i < 0) { shake(); msg.textContent = "I don't recognise that one. Try another answer."; return; }
         if (!m.exact) {
-          sug = m.i; msg.innerHTML = "Did you mean <b>" + esc(p.a[m.i][1]) + "</b>? Press Enter or <button class='btn ghost' id='dyes'>Yes, use it</button> or keep typing to change it.";
+          sug = m.i; SFX.ask(); msg.innerHTML = "Did you mean <b>" + esc(p.a[m.i][1]) + "</b>? Press Enter or <button class='btn ghost' id='dyes'>Yes, use it</button> or keep typing to change it.";
           var y = document.getElementById("dyes"); if (y) y.onclick = function () { fin(sug, inp.value); };
           return;
         }
@@ -2186,7 +2237,7 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
       inp.onkeydown = function (e) { if (e.key === "Enter") submit(); };
       stopTimer();
       timer = setInterval(function () {
-        D.left--;
+        D.left--; if (D.left > 0 && D.left <= 5) SFX.low();
         var t = document.getElementById("dt"), b = document.getElementById("dbar");
         if (t) { t.textContent = Math.max(D.left, 0) + "s"; t.className = "timer" + (D.left <= 5 ? " danger" : D.left <= 10 ? " warn" : ""); }
         if (b) { b.style.width = Math.max(0, 100 * D.left / DSECS) + "%"; b.className = "bar-fill" + (D.left <= 5 ? " danger" : D.left <= 10 ? " warn" : ""); }
@@ -2205,7 +2256,8 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
       var box = document.getElementById("dbox"), rd = document.getElementById("dread"), marks = L.querySelectorAll(".dmark"), cv = document.getElementById("seafull"), tok = ++seaAnim;
       var cx = cv && cv.getContext ? (function () { try { return cv.getContext("2d"); } catch (er) { return null; } })() : null;
       var CW = cv ? cv.width : 100, CH = cv ? cv.height : H, WH = CH * 5, wy = function (s) { return 14 + s / 100 * (WH - 30); };
-      var startY = 12, endY = wy(rs.sc), anchor = CH * 0.34, st0 = Date.now(), dur = calm ? 400 : 1500 + rs.sc * 34, landed = false;
+      var startY = 12, endY = wy(rs.sc), anchor = CH * 0.34, st0 = Date.now(), dur = calm ? 400 : 1500 + rs.sc * 34, landed = false, landT = 0;
+      SFX.splash(dur);
       document.getElementById("dskipn").onclick = function () { dsinkOff(); dadvance(); };
       document.getElementById("dsee").onclick = function () { stopTimer(); dsinkOff(); D.phase = "reveal"; diveView(); };
       function px(c, x, y, w, h) { cx.fillStyle = c; cx.fillRect(Math.round(x), Math.round(y), w, h); }
@@ -2215,7 +2267,9 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
         px("#cfe9ff", 0, Math.min(CH, Math.max(0, 0 - cam)), CW, Math.max(0, 10 - cam));
         for (y = 0; y < CH; y += 2) { var w = cam + y; if (w < 10) continue; px(water(Math.min(1, (w - 10) / WH)), 0, y, CW, 2); }
         if (cam < 12) for (i = 0; i < CW; i += 4) px("#b6e1ff", i + (((i >> 2) + tm) % 2 ? 0 : 2), 10 - cam, 3, 1);
-        for (i = 0; i < 80; i++) { var sx = (i * 37 + tm * ((i % 3) + 1) * 0.5 + Math.sin(now / 900 + i) * 3) % CW, swy = (i * 131) % WH, sy = swy - cam; if (sy > 0 && sy < CH) px("rgba(255,255,255,.4)", sx, sy, 1, 1 + (i % 3 === 0 ? 1 : 0)); }
+        for (var ly = 0; ly < 3; ly++) { var fz = [0.4, 1, 1.7][ly], cnt = [30, 22, 10][ly], sz = 1, al = [0.16, 0.3, 0.5][ly]; for (i = 0; i < cnt; i++) { var sx2 = ((i * 53 + ly * 17) % CW + Math.sin(now / (900 + ly * 300) + i) * (2 + ly * 2) + CW) % CW, sy2 = (((i * 97 + ly * 131) % CH) - cam * fz + now * 0.003 * (ly + 1)) % CH; if (sy2 < 0) sy2 += CH; px("rgba(255,255,255," + al + ")", sx2, sy2, sz, sz); } }
+        var fr = Math.min(1, cam / (WH * 0.45)), ra = 0.17 * (1 - fr);
+        if (ra > 0.01) for (i = 0; i < 6; i++) { var rx = (i * 0.19 + 0.05) * CW + Math.sin(now / 2600 + i * 1.7) * 6, rw = 9 + (i % 3) * 5; cx.fillStyle = "rgba(220,245,255," + (ra * (0.5 + 0.5 * Math.sin(now / 1800 + i))) + ")"; cx.beginPath(); cx.moveTo(rx, -cam * 0.5); cx.lineTo(rx + rw, -cam * 0.5); cx.lineTo(rx + rw - CH * 0.35, CH); cx.lineTo(rx - CH * 0.35, CH); cx.closePath(); cx.fill(); }
         function fish(x, wyv, c) { var yy = wyv - cam; if (yy < -10 || yy > CH + 10) return; px(c, x, yy, 6, 3); px(c, x + 6, yy - 1, 1, 5); px("#111", x + 1, yy, 1, 1); }
         for (i = 0; i < 5; i++) fish(CW * (0.1 + i * 0.19) + (tm % 2), wy(30) + (i % 2) * 6, "#ffb36b");
         for (i = 0; i < 7; i++) fish(CW * (0.05 + i * 0.14) + ((tm + i) % 2), wy(10) + (i % 3) * 5, "#bfe8d0");
@@ -2223,18 +2277,20 @@ G("Name an economic indicator", {10:"Inflation;cpi;consumer price index|GDP;gros
         var ay = wy(85) - cam; if (ay > -14 && ay < CH + 14) { var ax = CW * 0.12; px("#3b3f5c", ax, ay - 4, 14, 7); px("#ffe27a", ax + 14, ay - 1, 2, 2); px("#ffe27a", ax + 18, ay - 9, 1, 7); px("#ffe27a", ax + 17, ay - 10, 3, 2); px("#fff", ax + 2, ay - 2, 1, 1); }
         var py = wy(100) + 8 - cam; if (py > -10 && py < CH + 10) { px(tm % 2 ? "#fff6c7" : "#ffe27a", CW * 0.5 - 3, py, 6, 6); px("#fff", CW * 0.5 - 1, py + 1, 2, 2); }
         var fl = WH - cam; if (fl < CH) { px("#0b1b3a", 0, Math.max(0, fl), CW, CH); for (i = 0; i < CW; i += 6) px("#12284f", i, Math.max(0, fl) + (i % 4 ? 0 : 1), 3, 2); }
-        if (!landed) for (i = 0; i < 6; i++) px("rgba(255,255,255,.7)", CW * 0.5 + Math.sin(now / 160 + i * 2) * 6, by - 8 - i * 5 - ((now / 40 + i * 7) % 12), 1, 1);
+        var hc = dcol(rs.sc), hg = cx.createRadialGradient(CW * 0.5, by, 2, CW * 0.5, by, 46); hg.addColorStop(0, "rgba(255,255,255,.28)"); hg.addColorStop(1, "rgba(255,255,255,0)"); cx.fillStyle = hg; cx.fillRect(CW * 0.5 - 50, by - 50, 100, 100);
+        if (!landed) { for (i = 0; i < 12; i++) { var bs = 1 + (i % 3 === 0 ? 1 : 0), bt = (now / (30 + (i % 4) * 8) + i * 9) % 26; px("rgba(235,250,255,.75)", CW * 0.5 + Math.sin(now / 200 + i * 2.3) * (5 + i % 4) , by - 7 - bt, bs, bs); } }
+        else { var lt = now - landT; for (var rg = 0; rg < 3; rg++) { var rr = (lt - rg * 140) / 22; if (rr > 0 && rr < 30) { var ra2 = 1 - rr / 30; for (i = 0; i < 40; i++) { var an = i / 40 * 6.2832; px(hc, CW * 0.5 + Math.cos(an) * rr * 1.5, by + Math.sin(an) * rr * 0.8, 1, 1); } } } if (lt < 700) for (i = 0; i < 18; i++) { var an2 = i * 0.35 + 0.2, sp = lt / 18; px("#fff", CW * 0.5 + Math.cos(an2) * sp * (1 + i % 3 * 0.4), by + Math.sin(an2) * sp - 3 * Math.sin(lt / 120), 1, 1); } }
       }
       (function fall() {
         if (tok !== seaAnim || !document.body.contains(box)) return;
         var now = Date.now(), p = Math.min(1, (now - st0) / dur), ez = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, bw = startY + (endY - startY) * ez;
-        var cam = Math.min(Math.max(0, bw - anchor), WH - CH), by = bw - cam, sw = (1 - p) * Math.sin(p * 12) * 14;
+        var cam = Math.min(Math.max(0, bw - anchor), WH - CH) + (calm ? 0 : Math.sin(now / 700) * 0.5), by = bw - cam, sw = (1 - p) * Math.sin(p * 12) * 14;
         if (cx) draw(cam, by, now);
         box.style.top = (by * 4) + "px"; box.style.transform = "translate(calc(-50% + " + sw + "px), -50%) rotate(" + (sw * 0.4) + "deg)";
-        Array.prototype.forEach.call(marks, function (m, k) { var ms = DTIERS[k][0], my = (wy(ms) - cam) * 4; m.style.top = my + "px"; if (bw >= wy(ms) - 2) m.classList.add("hit"); });
+        Array.prototype.forEach.call(marks, function (m, k) { var ms = DTIERS[k][0], my = (wy(ms) - cam) * 4; m.style.top = my + "px"; if (bw >= wy(ms) - 2 && !m.classList.contains("hit")) { m.classList.add("hit"); SFX.pass(k); } });
         if (p < 1) { requestAnimationFrame(fall); return; }
         if (!landed) {
-          landed = true; box.style.transform = "translate(-50%, -50%)"; box.classList.add("land");
+          landed = true; landT = Date.now(); SFX.land(rs.sc); box.style.transform = "translate(-50%, -50%)"; box.classList.add("land");
           rd.style.top = (by * 4 + 46) + "px"; rd.innerHTML = "<b>" + dm(rs.sc) + "</b><span>" + esc(dtier(rs.sc)) + " &middot; +" + rs.sc + " points</span>"; rd.classList.add("on");
           if (rs.sc === 100) dflash();
           stopTimer(); timer = setTimeout(function () { if (S.dive === D && D.phase === "sink") { dsinkOff(); dadvance(); } }, 2800);
